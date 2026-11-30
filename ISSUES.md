@@ -2,6 +2,19 @@
 
 Ce document centralise les problèmes architecturaux, les bugs connus et les améliorations prioritaires pour stabiliser l'application Yakro-Fê.
 
+## ✅ Résolu (17–30 nov. 2026)
+
+- [x] **CI rouge depuis octobre** : les jobs échouaient en ~2 s sur `npm ci`.
+    - *Cause* : `package-lock.json` généré par npm 11, qui ne matérialise pas les dépendances optionnelles par plateforme ; npm 10 (Node 22 en CI) refusait le lock (`Missing: @esbuild/win32-x64 from lock file`).
+    - *Fix* : lock régénéré avec npm 10 (`17 nov.`), CI verte (lint, typecheck, 146 tests, règles Firestore, build Android).
+- [x] **Build Android** : le job échouait au step « Setup Android SDK » et tournait sur Node 20 / Java 17.
+    - *Fix* : Node 22, Java 21, `actions/setup-java@v5`, `android-actions/setup-android@v4`, `gradle/actions/setup-gradle@v4`.
+- [x] **Tests des règles Firestore** : `npm run test:rules` exige Java 21+.
+    - *Statut* : exécutés en CI sous Java 21 (12 tests `/restaurants` + suite existante) — verts.
+- [x] **Design mobile** : langage « Yakro Elite · Nuit & Braise » intégré (dock, en-tête, cartes, restaurant, panier, accueil, suivi live). Documentation : `docs/design/mobile/`.
+- [x] **Accessibilité** : zoom mobile réactivé (WCAG 1.4.4), contrastes AA (primaire `#C2410C`, texte encre sur orange en sombre), `prefers-reduced-motion`, héros marketing en WebP (2,3 Mo → 0,36 Mo).
+- [x] **Accueil = découverte** : `/` affiche directement les restaurants et plats (y compris pour les visiteurs non connectés, lecture publique Firestore) ; la présentation marketing reste sur `/intro`.
+
 ## 🔴 Critiques (Bloquants)
 
 - [x] **Erreurs de Mémoire (OOM)** : `npm run build` et `npm run lint` échouent souvent par manque de mémoire.
@@ -28,7 +41,7 @@ Ce document centralise les problèmes architecturaux, les bugs connus et les am�
     - *Vérifié (12 oct. 2026)* : aucun `console.log` ; les seuls `style={{…}}` restants (`ui/chart.tsx`, `ui/progress.tsx`) portent des valeurs dynamiques, autorisées par AGENTS.md.
 - [ ] **Patch `buffer-equal-constant-time` perdu après `npm install`** : si le `postinstall` ne s'exécute pas, le build échoue sous Node 25 (`SlowBuffer` supprimé).
     - *Contournement* : `npx patch-package` pour réappliquer `patches/buffer-equal-constant-time+1.0.1.patch`.
-- [ ] **Tests des règles Firestore** : `npm run test:rules` exige Java 21+ (firebase-tools 15).
+- [ ] **Accès `Assistant` / `Pour Vous`** : sortis du dock (recentré sur découverte + panier), accessibles via l'icône IA de l'en-tête et le menu latéral. À confirmer côté produit.
 
 ---
-*Dernière mise à jour : 12 octobre 2026*
+*Dernière mise à jour : 30 novembre 2026*
