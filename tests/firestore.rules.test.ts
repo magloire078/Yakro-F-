@@ -1394,10 +1394,11 @@ describe('firestore.rules — /livreurs_public', () => {
   });
 
   it('lets a livreur publish their own position', async () => {
+    // Le document public porte l'uid du livreur (voir src/lib/livreur-public.ts).
     const db = env.authenticatedContext(LIVREUR_UID).firestore();
     await assertSucceeds(
       setDoc(
-        doc(db, 'livreurs_public', LIVREUR_PUBLIC_ID),
+        doc(db, 'livreurs_public', LIVREUR_UID),
         { nom: 'Samba K.', statutService: 'En service', latitude: 6.83, longitude: -5.28 },
         { merge: true },
       ),
