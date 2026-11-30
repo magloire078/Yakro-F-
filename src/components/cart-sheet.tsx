@@ -21,6 +21,8 @@ import { FoodImage } from '@/components/food-image';
 import { Stepper } from '@/components/mobile-ui';
 import { formatFcfa } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { useAuth } from '@/contexts/auth-context';
 import {
   ArrowLeft,
   ArrowRight,
@@ -49,6 +51,7 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
     appliedCoupon, cartDiscount, applyCoupon, removeCoupon, placeOrder, clearCart,
   } = useCart();
   const { getRestaurant } = useData();
+  const { user } = useAuth();
   const { toast } = useToast();
   const [isOpen, setIsOpen] = React.useState(false);
   const [checkoutStep, setCheckoutStep] = React.useState<'cart' | 'payment'>('cart');
@@ -173,11 +176,11 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
             <h1 className="yk-display mt-2 text-[32px] leading-none">
               {checkoutStep === 'payment' ? (
                 <>
-                  Votre <span className="yk-italic text-[#C2410C] dark:text-orange-400">paiement</span>
+                  Votre <span className="yk-italic text-[#C2410C] dark:text-primary">paiement</span>
                 </>
               ) : (
                 <>
-                  Votre <span className="yk-italic text-[#C2410C] dark:text-orange-400">panier</span>
+                  Votre <span className="yk-italic text-[#C2410C] dark:text-primary">panier</span>
                 </>
               )}
             </h1>
@@ -191,13 +194,13 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
           {checkoutStep === 'cart' && restaurantName && (
             <div className="mt-3 flex items-center justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2 text-[12.5px] font-semibold text-[#6B625A] dark:text-white/55">
-                <MapPin className="h-4 w-4 shrink-0 text-orange-500" />
+                <MapPin className="h-4 w-4 shrink-0 text-primary" />
                 <span className="truncate">{restaurantName}</span>
               </div>
               <SheetClose asChild>
                 <button
                   type="button"
-                  className="inline-flex min-h-[40px] shrink-0 items-center px-1 text-[11.5px] font-bold text-[#C2410C] dark:text-orange-400"
+                  className="inline-flex min-h-[40px] shrink-0 items-center px-1 text-[11.5px] font-bold text-[#C2410C] dark:text-primary"
                   aria-label="Modifier le restaurant"
                 >
                   Modifier
@@ -216,7 +219,7 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
                 <p className="yk-label mb-2 px-1">Code promo</p>
                 {appliedCoupon ? (
                   <div className="flex items-center justify-between rounded-[1.1rem] border border-orange-500/25 bg-orange-500/[0.06] px-3.5 py-2">
-                    <div className="flex items-center gap-2 text-[13px] font-bold text-[#C2410C] dark:text-orange-400">
+                    <div className="flex items-center gap-2 text-[13px] font-bold text-[#C2410C] dark:text-primary">
                       <Tag className="h-4 w-4" />
                       {appliedCoupon.code}
                     </div>
@@ -231,7 +234,7 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
                   </div>
                 ) : (
                   <div className="flex items-center gap-2 rounded-[1.1rem] border border-black/[0.06] bg-white p-1.5 pl-3.5 dark:border-white/10 dark:bg-[#141416]">
-                    <Tag className="h-4 w-4 shrink-0 text-orange-500" />
+                    <Tag className="h-4 w-4 shrink-0 text-primary" />
                     <input
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value)}
@@ -290,7 +293,7 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
                       )}
 
                       <div className="mt-2 flex items-center justify-between gap-2">
-                        <span className="yk-display text-[15.5px] text-[#C2410C] dark:text-orange-400">
+                        <span className="yk-display text-[15.5px] text-[#C2410C] dark:text-primary">
                           {formatFcfa(getCartItemPrice(item))}
                         </span>
                         <Stepper
@@ -308,9 +311,9 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
               <SheetClose asChild>
                 <button
                   type="button"
-                  className="flex w-full items-center justify-center gap-1.5 rounded-[1.2rem] border border-dashed border-black/15 py-3 text-[12.5px] font-bold text-[#6B625A] transition-colors hover:border-orange-500/40 hover:text-orange-600 dark:border-white/15 dark:text-white/60 dark:hover:text-orange-400"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-[1.2rem] border border-dashed border-black/15 py-3 text-[12.5px] font-bold text-[#6B625A] transition-colors hover:border-orange-500/40 hover:text-primary dark:border-white/15 dark:text-white/60 dark:hover:text-orange-400"
                 >
-                  <Plus className="h-4 w-4 text-orange-500" />
+                  <Plus className="h-4 w-4 text-primary" />
                   Ajouter un plat
                 </button>
               </SheetClose>
@@ -351,20 +354,27 @@ export function CartSheet({ children }: { children: React.ReactNode }) {
               {cartDiscount > 0 && (
                 <div className="flex justify-between text-[#6B625A] dark:text-white/55">
                   <span>Réduction ({appliedCoupon?.code})</span>
-                  <span className="font-semibold tabular-nums text-[#C2410C] dark:text-orange-400">
+                  <span className="font-semibold tabular-nums text-[#C2410C] dark:text-primary">
                     -{formatFcfa(cartDiscount)}
                   </span>
                 </div>
               )}
               <div className="flex items-center justify-between border-t border-black/[0.06] pt-2 dark:border-white/[0.08]">
                 <span className="text-[15px] font-bold">Total</span>
-                <span className="yk-display text-[19px] text-[#C2410C] dark:text-orange-400">
+                <span className="yk-display text-[19px] text-[#C2410C] dark:text-primary">
                   {formatFcfa(montantAPayer)}
                 </span>
               </div>
             </div>
 
-            {checkoutStep === 'cart' ? (
+            {!user ? (
+              <Link href="/login" className="yk-cta w-full justify-between px-5">
+                <span className="flex items-center gap-2 text-[14px]">
+                  <LockKeyhole className="h-4 w-4" /> Se connecter pour commander
+                </span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            ) : checkoutStep === 'cart' ? (
               <button type="button" onClick={() => setCheckoutStep('payment')} className="yk-cta w-full justify-between px-5">
                 <span className="flex items-center gap-2 text-[14px]">
                   <LockKeyhole className="h-4 w-4" /> Valider {formatFcfa(montantAPayer)}

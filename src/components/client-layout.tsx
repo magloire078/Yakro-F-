@@ -12,7 +12,7 @@ import { PwaInstallPrompt } from '@/components/pwa-install-prompt';
 import { cn } from '@/lib/utils';
 
 export function ClientLayout({ children }: { children: React.ReactNode }) {
-  const { user, loading: authLoading } = useAuth();
+  const { loading: authLoading } = useAuth();
   const pathname = usePathname();
   
   const isLandingOrAuthPage = 
@@ -22,8 +22,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
     pathname === '/intro' ||
     pathname === '/marketing' ||
     // Aperçu de design : écran autonome, sans chrome d'application.
-    pathname.startsWith('/design') ||
-    (!user && pathname === '/');
+    pathname.startsWith('/design');
 
   // Les pages d'authentification (login, sélection/complétion de profil…)
   // gèrent elles-mêmes leur état de chargement et d'erreur (voir leurs

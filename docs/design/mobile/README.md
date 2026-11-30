@@ -105,9 +105,12 @@ Avant : `avant/*.png` (écrans publics, seuls accessibles sans compte).
 | Accueil (salutation, recherche, catégories, vedettes, liste) | `src/app/page.tsx` | ✅ intégré |
 | Suivi de commande (carte sur l'accueil) | `src/components/order-status.tsx` | ✅ intégré |
 | Suivi live (page dédiée) | `src/app/orders/track/page.tsx`, `src/components/orders/order-tracking-stepper.tsx`, `src/components/orders/order-items-card.tsx` | ✅ intégré |
+| Accueil = découverte | `src/app/page.tsx`, `src/contexts/data-context.tsx`, `src/components/client-layout.tsx` | ✅ intégré — restaurants/plats visibles dès l'arrivée, y compris pour un visiteur (lecture publique) ; la présentation marketing reste sur `/intro` |
+| Contrastes AA globaux | `src/app/globals.css` (`--primary`), composants | ✅ primaire `#C2410C` en clair, texte encre sur orange en sombre ; balayage des `bg-orange-500`/`text-orange-500` accrus |
 
 Vérification visuelle sans compte : `/design/mobile/composants` rend les **vrais** composants
-intégrés avec des données de démonstration (captures dans `integration/`).
+intégrés avec des données de démonstration (captures dans `integration/`) ; l'accueil visiteur
+est capturé dans `accueil-decouverte/`.
 
 Reste à faire : décision produit sur la navigation (Assistant / Pour Vous hors du dock), et
 généralisation du contraste AA aux composants hérités hors du périmètre design (boutons shadcn

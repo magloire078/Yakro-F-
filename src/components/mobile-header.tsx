@@ -1,7 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Menu } from 'lucide-react';
+import Link from 'next/link';
+import { Menu, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { CartSheet } from '@/components/cart-sheet';
@@ -40,7 +41,7 @@ const ROUND_ACTION_WRAPPER = cn(
 
 export function MobileHeader() {
   const { cartCount } = useCart();
-  const { activeRole } = useAuth();
+  const { user, activeRole } = useAuth();
   const [open, setOpen] = React.useState(false);
 
   return (
@@ -80,7 +81,28 @@ export function MobileHeader() {
           </div>
         )}
 
-        {activeRole === 'client' && (
+        {/* Assistant IA : accessible depuis toutes les pages client (il n'est
+            plus dans le dock, recentré sur la découverte et le panier). */}
+        {user && activeRole === 'client' && (
+          <Link
+            href="/assistant"
+            aria-label="Assistant Yakro-IA"
+            className={cn('relative', ROUND_ACTION_BUTTON, 'inline-flex items-center justify-center')}
+          >
+            <Sparkles className="h-5 w-5" aria-hidden="true" />
+          </Link>
+        )}
+
+        {!user && (
+          <Link
+            href="/login"
+            className="inline-flex min-h-[40px] items-center rounded-full bg-[#C2410C] px-3.5 text-[12px] font-bold text-white shadow-sm transition-colors hover:bg-[#9A3412]"
+          >
+            Se connecter
+          </Link>
+        )}
+
+        {user && activeRole === 'client' && (
           <CartSheet>
             <Button
               variant="ghost"

@@ -101,13 +101,10 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     React.useEffect(() => {
         if (!db || authLoading) return;
 
-        if (!user) {
-            setRestaurants([]);
-            setMenuItems([]);
-            setIsLoading(false);
-            return;
-        }
-
+        // Restaurants et plats sont en lecture publique (voir firestore.rules) :
+        // un visiteur non connecté peut parcourir la carte sans compte. Les
+        // commandes, stocks et notifications restent réservés aux connectés
+        // (deuxième effet ci-dessous).
         setIsLoading(true);
         const collectionRef = (path: string) => collection(db, path);
 

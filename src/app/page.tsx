@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import { LandingPage } from '@/components/landing-page';
 import { Pizza, Drumstick, Salad, Soup, Timer, Truck, TrendingUp, MapPin, Sparkles as SparklesIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { RestaurantCard } from '@/components/restaurant-card';
@@ -199,9 +198,15 @@ export default function CustomerHomePage() {
     let filteredRestaurants: (Restaurant & { matchReason?: string, distance?: number })[] = [];
     const validRestaurants = restaurants.filter(Boolean);
 
-    // Categories generation
-    const allCuisines = new Set(validRestaurants.map(r => r.cuisine.trim()).filter(Boolean));
-    const dynamicCategories: Category[] = Array.from(allCuisines).slice(0, 4).map(cuisine => ({
+    // Categories generation : un seul segment par cuisine, dédupliqué sans
+    // tenir compte de la casse (les données Firestore varient).
+    const cuisineSegments = validRestaurants
+      .map((r) => r.cuisine.split(',')[0].trim())
+      .filter(Boolean);
+    const uniqueCuisines = Array.from(
+      new Map(cuisineSegments.map((c) => [c.toLowerCase(), c])).values()
+    );
+    const dynamicCategories: Category[] = uniqueCuisines.slice(0, 4).map(cuisine => ({
         name: cuisine,
         icon: getIconForCuisine(cuisine)
     }));
@@ -365,23 +370,22 @@ export default function CustomerHomePage() {
     return <CustomerHomePageSkeleton />;
   }
 
-  if (!user) {
-    return <LandingPage />;
-  }
-
   const prenom =
     userProfile?.nom?.trim().split(/\s+/)[0] ||
-    user.displayName?.trim().split(/\s+/)[0] ||
+    user?.displayName?.trim().split(/\s+/)[0] ||
     '';
-  const quartier = userProfile?.adresseParDefaut?.split(',')[0]?.trim() || 'Yamoussoukro';
+  const quartier = userProfile?.adresseParDefaut?.split(',')[0]?.trim() || 'Centre-ville';
   
   return (
     <div className="flex flex-col gap-4 sm:gap-6 md:gap-8">
-      {/* En-tête éditorial mobile — la salutation avant le chrome */}
-      <section className="md:hidden">
+      {/* Accueil = découverte : on donne directement les restaurants et les
+          plats (pas de présentation marketing). Le visiteur non connecté peut
+          parcourir la carte publique ; la connexion n'est demandée qu'au
+          moment de commander. La présentation de l'app reste sur /intro. */}
+      <section className="mx-auto w-full max-w-5xl">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="yk-label flex items-center gap-1.5 text-[#C2410C] dark:text-orange-400">
+            <p className="yk-label flex items-center gap-1.5 text-[#C2410C] dark:text-primary">
               <MapPin className="h-3 w-3" strokeWidth={2.6} />
               Yamoussoukro
             </p>
@@ -389,112 +393,60 @@ export default function CustomerHomePage() {
               <span className="truncate">{quartier}</span>
             </p>
           </div>
-          <span
-            aria-hidden="true"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-500/10 text-[15px] font-black text-orange-600 ring-2 ring-orange-500/40 ring-offset-2 ring-offset-[#FAF7F2] dark:text-orange-400 dark:ring-offset-[#0A0A0B]"
-          >
-            {(prenom.charAt(0) || 'Y').toUpperCase()}
-          </span>
+          {user && (
+            <span
+              aria-hidden="true"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-500/10 text-[15px] font-black text-[#C2410C] ring-2 ring-orange-500/40 ring-offset-2 ring-offset-[#FAF7F2] dark:text-primary dark:ring-offset-[#0A0A0B]"
+            >
+              {(prenom.charAt(0) || 'Y').toUpperCase()}
+            </span>
+          )}
         </div>
 
-        <h1 className="yk-display mt-4 text-[32px] leading-[1.02]">
+        <h1 className="yk-display mt-4 text-[32px] leading-[1.02] sm:text-[40px]">
           Bonsoir{prenom ? ` ${prenom}` : ''},
           <br />
-          <span className="yk-italic text-[#C2410C] dark:text-orange-400">on mange quoi&nbsp;?</span>
+          <span className="yk-italic text-[#C2410C] dark:text-primary">on mange quoi&nbsp;?</span>
         </h1>
-        <p className="mt-2 text-[13px] leading-relaxed text-[#6B625A] dark:text-white/55">
+        <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-[#6B625A] dark:text-white/55">
           Les meilleurs maquis de Yakro, livrés chauds en moins de 35 minutes.
         </p>
 
-        <div className="mt-4">
+        <div className="mt-4 max-w-2xl">
           <IntelligentSearchBar
             onSearchChange={setSearchQuery}
             onInterpretedSearchChange={setInterpretedSearch}
           />
         </div>
+
+        <div className="mt-3 flex flex-wrap gap-1.5 sm:gap-2">
+          {[
+            { id: 'rating', icon: TrendingUp, label: 'Mieux notés' },
+            { id: 'time', icon: Timer, label: 'Rapides' },
+            { id: 'delivery', icon: Truck, label: 'Éco' },
+          ].map((filter) => (
+            <button
+              key={filter.id}
+              type="button"
+              aria-pressed={activeFilter === filter.id}
+              onClick={() => setActiveFilter(activeFilter === filter.id ? null : (filter.id as SortFilter))}
+              className={cn('yk-chip', activeFilter === filter.id && 'yk-chip-active')}
+            >
+              <filter.icon className="h-3.5 w-3.5" aria-hidden="true" /> {filter.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            aria-pressed={activeFilter === 'distance'}
+            onClick={handleLocationFilter}
+            className={cn('yk-chip', activeFilter === 'distance' && 'yk-chip-active')}
+          >
+            <MapPin className="h-3.5 w-3.5" aria-hidden="true" /> À proximité
+          </button>
+        </div>
       </section>
 
-      {activeOrder ? (
-          <OrderStatus order={activeOrder} onNewOrder={handleNewOrder} />
-      ) : (
-        <section className="relative hidden overflow-hidden rounded-2xl sm:rounded-3xl md:block md:rounded-[2.5rem] min-h-[280px] sm:min-h-[360px] md:min-h-[420px] items-center justify-center shadow-2xl bg-slate-950">
-          {/* Background Image with Overlay */}
-          <div 
-            className="absolute inset-0 bg-cover bg-center transition-transform animate-slow-zoom hover:scale-105 bg-[url('/assets/marketing/hero-basilica.webp')]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/30" />
-          
-          <div className="relative z-10 w-full px-4 sm:px-6 py-6 sm:py-10 md:py-14 text-center space-y-3.5 sm:space-y-5">
-            <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-            >
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-orange-500/30 text-white text-[9px] sm:text-[10px] font-black uppercase tracking-widest mb-2.5 sm:mb-4 animate-float shadow-lg">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-orange-400">Orange</span>
-                    <span className="opacity-40">•</span>
-                    <span className="text-white">Blanc</span>
-                    <span className="opacity-40">•</span>
-                    <span className="text-emerald-400">Vert</span>
-                    <span className="opacity-40 mx-1">|</span>
-                    <span>Yakro Intelligence</span>
-                </div>
-                <h1 className="text-2xl xs:text-3xl sm:text-5xl md:text-6xl font-black text-white leading-[1.02] tracking-tighter uppercase italic drop-shadow-lg">
-                    L&apos;Élite de <span className="text-primary drop-shadow-[0_0_20px_rgba(249,115,22,0.6)]">Yakro</span> <span className="text-emerald-400 drop-shadow-[0_0_20px_rgba(16,185,129,0.6)]">Fê</span><br />
-                    À votre porte.
-                </h1>
-                <p className="mt-1.5 sm:mt-3 text-xs sm:text-base md:text-lg text-slate-200 max-w-lg mx-auto font-medium leading-relaxed opacity-90 line-clamp-2 sm:line-clamp-none">
-                    L&apos;expérience gastronomique transcendée par l&apos;intelligence artificielle.
-                </p>
-            </motion.div>
-
-            <motion.div 
-               initial={{ opacity: 0, scale: 0.96 }}
-               animate={{ opacity: 1, scale: 1 }}
-               transition={{ duration: 0.4, delay: 0.1 }}
-               className="max-w-2xl mx-auto"
-            >
-              <IntelligentSearchBar 
-                onSearchChange={setSearchQuery} 
-                onInterpretedSearchChange={setInterpretedSearch} 
-              />
-              
-              <div className="mt-3 sm:mt-5 flex flex-wrap justify-center gap-1.5 sm:gap-2">
-                {[
-                  { id: 'rating', icon: TrendingUp, label: 'Mieux notés' },
-                  { id: 'time', icon: Timer, label: 'Rapides' },
-                  { id: 'delivery', icon: Truck, label: 'Éco' },
-                ].map((filter) => (
-                  <Button 
-                    key={filter.id}
-                    size="sm" 
-                    variant="ghost" 
-                    className={cn(
-                        "rounded-xl bg-black/40 hover:bg-black/60 text-white border border-white/15 backdrop-blur-md px-2.5 sm:px-3.5 py-1.5 sm:py-2 h-7 sm:h-9 text-xs sm:text-sm hover:border-primary/50 transition-all active:scale-95",
-                        activeFilter === filter.id && "bg-primary hover:bg-primary/90 text-white border-primary shadow-[0_0_15px_rgba(249,115,22,0.4)]"
-                    )}
-                    onClick={() => setActiveFilter(activeFilter === filter.id ? null : filter.id as SortFilter)}
-                  >
-                    <filter.icon className="mr-1.5 h-3 w-3 sm:h-3.5 sm:w-3.5"/> {filter.label}
-                  </Button>
-                ))}
-                <Button 
-                    size="sm" 
-                    variant="ghost" 
-                    className={cn(
-                        "rounded-xl bg-black/40 hover:bg-black/60 text-white border border-white/15 backdrop-blur-md px-2.5 sm:px-3.5 py-1.5 sm:py-2 h-7 sm:h-9 text-xs sm:text-sm hover:border-primary/50 transition-all active:scale-95",
-                        activeFilter === 'distance' && "bg-primary hover:bg-primary/90 text-white border-primary shadow-[0_0_15px_rgba(249,115,22,0.4)]"
-                    )}
-                    onClick={handleLocationFilter}
-                >
-                    <MapPin className="mr-1.5 h-3 w-3 sm:h-3.5 sm:w-3.5"/> À proximité
-                </Button>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-      )}
+      {activeOrder && <OrderStatus order={activeOrder} onNewOrder={handleNewOrder} />}
 
       {/* Categories Section */}
       <section>
@@ -527,7 +479,7 @@ export default function CustomerHomePage() {
             >
                 <Card 
                     className={cn("group flex flex-col items-center justify-center p-2.5 sm:p-4 bg-card hover:bg-accent/10 transition-all duration-300 cursor-pointer rounded-2xl border border-border shadow-sm",
-                        selectedCategory?.toLowerCase() === category.name.toLowerCase() ? "bg-primary text-white shadow-lg scale-105 border-primary" : "hover:border-primary/40"
+                        selectedCategory?.toLowerCase() === category.name.toLowerCase() ? "bg-primary text-primary-foreground shadow-lg scale-105 border-primary" : "hover:border-primary/40"
                     )}
                     onClick={() => handleCategorySelect(category.name)}
                 >
@@ -547,8 +499,12 @@ export default function CustomerHomePage() {
         </div>
       </section>
 
-      {/* Hot Picks Section */}
-      {!isLoading && restaurants.length > 0 && !searchQuery && !selectedCategory && (
+      {/* Hot Picks Section — masquée si aucun restaurant n'atteint le seuil
+          (sinon on affichait un titre suivi d'une grille vide). */}
+      {!isLoading &&
+        restaurants.filter((r) => r.note >= 4.8).length > 0 &&
+        !searchQuery &&
+        !selectedCategory && (
         <section className="relative">
           <SectionHeader title="Coups de cœur" className="mb-3" />
           
@@ -597,7 +553,7 @@ export default function CustomerHomePage() {
                 <p className="text-muted-foreground text-sm font-medium italic">Aucun restaurant ne correspond à votre recherche.</p>
                 <Button 
                   onClick={() => { setSearchQuery(''); setInterpretedSearch(null); setSelectedCategory(null); setActiveFilter(null); }} 
-                  className="h-10 px-6 bg-primary hover:bg-primary/90 text-white rounded-xl font-black italic text-xs uppercase tracking-wider shadow-lg shadow-primary/20"
+                  className="h-10 px-6 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-black italic text-xs uppercase tracking-wider shadow-lg shadow-primary/20"
                 >
                     Réinitialiser les filtres
                 </Button>
