@@ -1,22 +1,18 @@
 'use client'
 
 import * as React from 'react';
-import { MenuItemCard } from "@/components/menu-item-card";
-import { Badge } from "@/components/ui/badge";
+import { RestaurantMenuTabs } from '@/components/restaurant-menu-tabs';
 import { useData } from "@/contexts/data-context";
-import { Clock, Star, Loader, Ear, Bike, Wand2, Users, MapPin, ChevronLeft, ShoppingBag, Sparkles } from "lucide-react";
+import { Clock, Star, Loader, Bike, MapPin, ChevronLeft, ShoppingBag } from "lucide-react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Skeleton } from '@/components/ui/skeleton';
-import { ReviewCard } from '@/components/review-card';
-import { RatingsChart } from '@/components/ratings-chart';
 import { collection, query, where, getDocs } from 'firebase/firestore';
 import type { Review } from '@/lib/types';
 import { generateReviewsAction, generateAudioReviewAction } from '@/app/actions/ai-actions';
 import { useToast } from '@/hooks/use-toast';
 import { useFirebase } from '@/contexts/firebase-provider';
 import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { cn, formatFcfa } from '@/lib/utils';
 import { MetaRow } from '@/components/mobile-ui';
 import { FoodImage } from '@/components/food-image';
@@ -142,6 +138,12 @@ function RestaurantPageContent() {
         return { averageRating: average, ratingsDistribution: distribution };
     }, [userReviews, allReviews, restaurant]);
 
+    // Mémoïsé : liste dérivée stable pour éviter de re-rendre les cartes de
+    // plats à chaque rendu de la page (et pour l'onglet isolé).
+    const restaurantMenu = React.useMemo(
+        () => menuItems.filter((item) => item.restaurantId === id),
+        [menuItems, id]
+    );
 
     if (isLoading && !restaurant) {
         return (
@@ -168,8 +170,6 @@ function RestaurantPageContent() {
             </div>
         )
     }
-
-    const restaurantMenu = menuItems.filter(item => item.restaurantId === id);
 
     return (
         <div className="pb-16 sm:pb-24">
@@ -260,159 +260,18 @@ function RestaurantPageContent() {
             </div>
 
             <div className="mt-2 max-w-5xl mx-auto px-2 sm:px-6">
-                <Tabs defaultValue="menu" className="w-full">
-                    <div className="flex items-center justify-between mb-4 sm:mb-6 border-b border-slate-200 dark:border-slate-800 pb-0 overflow-x-auto scrollbar-hide">
-                        <TabsList className="bg-transparent h-auto p-0 gap-6 sm:gap-8 flex-nowrap">
-                            <TabsTrigger 
-                                value="menu" 
-                                className="relative rounded-none border-b-[3px] border-transparent bg-transparent px-0 py-3 text-[13px] font-bold uppercase tracking-wider text-[#8A8078] transition-colors data-[state=active]:border-orange-500 data-[state=active]:bg-transparent data-[state=active]:text-[#16130F] dark:text-white/40 dark:data-[state=active]:text-white"
-                            >
-                                <ShoppingBag className="mr-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4" /> Menu
-                            </TabsTrigger>
-                            <TabsTrigger 
-                                value="reviews" 
-                                className="relative rounded-none border-b-[3px] border-transparent bg-transparent px-0 py-3 text-[13px] font-bold uppercase tracking-wider text-[#8A8078] transition-colors data-[state=active]:border-orange-500 data-[state=active]:bg-transparent data-[state=active]:text-[#16130F] dark:text-white/40 dark:data-[state=active]:text-white"
-                            >
-                                <Users className="mr-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4" /> Avis
-                            </TabsTrigger>
-                        </TabsList>
-                        
-                        <div className="hidden md:flex items-center gap-2 text-slate-400 text-[10px] font-black uppercase tracking-widest">
-                            <Sparkles className="h-4 w-4 text-primary animate-pulse" />
-                            Expérience Elite
-                        </div>
-                    </div>
-
-                    <TabsContent value="menu" className="mt-0 outline-none">
-                        <section className="mx-auto max-w-3xl">
-                            <div className="mb-3 flex items-end justify-between gap-2 sm:mb-5">
-                                <h2 className="yk-display text-[22px] leading-tight sm:text-[26px]">Nos incontournables</h2>
-                                <span className="yk-label shrink-0">
-                                    {restaurantMenu.length} plat{restaurantMenu.length > 1 ? 's' : ''}
-                                </span>
-                            </div>
-                            <div className="space-y-3">
-                                {restaurantMenu.length > 0 ? restaurantMenu.map((item, index) => (
-                                    <motion.div
-                                        key={item.id}
-                                        initial={{ opacity: 0, y: 8 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: Math.min(index * 0.03, 0.3) }}
-                                    >
-                                        <MenuItemCard item={item} />
-                                    </motion.div>
-                                )) : (
-                                    <div className="rounded-[1.5rem] border border-dashed border-black/10 bg-white/60 py-12 text-center dark:border-white/10 dark:bg-white/[0.03]">
-                                        <p className="text-[13px] font-medium text-[#8A8078] dark:text-white/45">
-                                            Le menu arrive bientôt. Restez connectés !
-                                        </p>
-                                    </div>
-                                )}
-                            </div>
-                        </section>
-                    </TabsContent>
-
-                    <TabsContent value="reviews" className="mt-0 outline-none">
-                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-10">
-                            <div className="lg:col-span-2 space-y-6 sm:space-y-10">
-                                {/* AI Experience Generator */}
-                                <section className="relative overflow-hidden p-4 sm:p-8 glass-dark rounded-2xl sm:rounded-3xl text-foreground">
-                                    <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 blur-[100px]" />
-                                    <div className="relative z-10 flex flex-col md:flex-row items-center gap-4 sm:gap-8">
-                                        <div className="flex-1 space-y-3 sm:space-y-4 text-center md:text-left">
-                                            <div className="inline-flex items-center gap-1.5 px-3 py-1 glass-orange rounded-full text-primary text-[10px] sm:text-[10px] font-black uppercase tracking-wider">
-                                                <Sparkles className="h-3 w-3" /> Yakro Intelligence
-                                            </div>
-                                            <h3 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight">Pas encore d&apos;idée ?</h3>
-                                            <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed max-w-sm">
-                                                Laissez notre IA transcender votre choix. Simulez l&apos;ambiance et écoutez le récit sensoriel des saveurs.
-                                            </p>
-                                            <div className="flex flex-wrap gap-2.5 sm:gap-4 justify-center md:justify-start pt-2">
-                                                <Button 
-                                                    onClick={handleGenerateReviews} 
-                                                    disabled={loadingAiReviews}
-                                                    className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl sm:rounded-2xl h-10 sm:h-12 px-5 sm:px-6 font-bold uppercase tracking-wider text-xs shadow-md"
-                                                >
-                                                    {loadingAiReviews ? <Loader className="animate-spin mr-1.5 h-3.5 w-3.5" /> : <Wand2 className="mr-1.5 h-3.5 w-3.5" />}
-                                                    Simuler l&apos;ambiance
-                                                </Button>
-                                                <Button 
-                                                    onClick={handleGenerateAudio} 
-                                                    disabled={isGeneratingAudio || aiReviews.length === 0}
-                                                    variant="ghost"
-                                                    className="glass text-foreground rounded-xl sm:rounded-2xl h-10 sm:h-12 px-5 sm:px-6 font-bold uppercase tracking-wider text-xs border-border dark:border-white/10 hover:bg-muted dark:hover:bg-white/10"
-                                                >
-                                                    {isGeneratingAudio ? <Loader className="animate-spin mr-1.5 h-3.5 w-3.5" /> : <Ear className="mr-1.5 h-3.5 w-3.5" />}
-                                                    Narrateur Audio
-                                                </Button>
-                                            </div>
-                                        </div>
-                                        <div className="w-24 h-24 sm:w-32 sm:h-32 shrink-0 flex items-center justify-center glass rounded-full border-border dark:border-white/10 shadow-lg animate-float">
-                                            <Wand2 className={cn("w-8 h-8 sm:w-10 sm:h-10 text-primary", loadingAiReviews && "animate-pulse")} />
-                                        </div>
-                                    </div>
-                                    
-                                    <AnimatePresence>
-                                        {audioUrl && (
-                                            <motion.div 
-                                                initial={{ opacity: 0, height: 0 }}
-                                                animate={{ opacity: 1, height: 'auto' }}
-                                                exit={{ opacity: 0, height: 0 }}
-                                                className="mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-border dark:border-white/10"
-                                            >
-                                                <audio controls src={audioUrl} className="w-full opacity-80 dark:brightness-0 dark:invert dark:opacity-60">
-                                                    Votre navigateur ne supporte pas l&apos;élément audio.
-                                                </audio>
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
-                                </section>
-
-                                {/* Review Feed */}
-                                <section className="space-y-4 sm:space-y-6">
-                                    <div className="flex items-center justify-between">
-                                        <h2 className="text-lg sm:text-2xl font-headline">Expériences Partagées</h2>
-                                        <Badge variant="secondary" className="rounded-full px-2.5 text-xs">{allReviews.length} avis</Badge>
-                                    </div>
-                                    
-                                    <div className="space-y-3 sm:space-y-4">
-                                        {userReviews.length > 0 ? userReviews.map((review, idx) => (
-                                            <motion.div key={review.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: idx * 0.08 }}>
-                                                <ReviewCard review={review} />
-                                            </motion.div>
-                                        )) : aiReviews.length > 0 ? aiReviews.map((review, idx) => (
-                                            <motion.div key={review.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: idx * 0.08 }}>
-                                                <ReviewCard review={review} />
-                                            </motion.div>
-                                        )) : (
-                                            <div className="text-center py-8 sm:py-12 bg-slate-50 dark:bg-slate-900 rounded-2xl">
-                                                <p className="text-slate-400 text-sm">Aucun avis pour le moment. Partagez votre expérience !</p>
-                                            </div>
-                                        )}
-                                    </div>
-                                </section>
-                            </div>
-
-                            <div className="lg:col-span-1 space-y-4 sm:space-y-6">
-                                <div className="p-4 sm:p-6 bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
-                                    <h3 className="text-base sm:text-lg font-headline mb-1">Avis vérifiés</h3>
-                                    <p className="text-xs sm:text-sm text-slate-400">
-                                        Seuls les clients livrés peuvent laisser un avis, depuis leur{' '}
-                                        <a href="/orders" className="text-primary font-bold hover:underline">historique de commandes</a>.
-                                    </p>
-                                </div>
-
-                                {allReviews.length > 0 && (
-                                    <div className="p-4 sm:p-6 bg-slate-50 dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800">
-                                        <h3 className="text-base sm:text-lg font-headline mb-1">Analyse des Notes</h3>
-                                        <p className="text-[11px] sm:text-xs text-slate-400 mb-4 italic">Visualisation en temps réel des avis clients.</p>
-                                        <RatingsChart data={ratingsDistribution} />
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-                    </TabsContent>
-                </Tabs>
+                <RestaurantMenuTabs
+                    restaurantMenu={restaurantMenu}
+                    userReviews={userReviews}
+                    aiReviews={aiReviews}
+                    allReviews={allReviews}
+                    ratingsDistribution={ratingsDistribution}
+                    audioUrl={audioUrl}
+                    loadingAiReviews={loadingAiReviews}
+                    isGeneratingAudio={isGeneratingAudio}
+                    onGenerateReviews={handleGenerateReviews}
+                    onGenerateAudio={handleGenerateAudio}
+                />
             </div>
         </div>
     )
