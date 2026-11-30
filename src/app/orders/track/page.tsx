@@ -202,7 +202,7 @@ function TrackOrderContent() {
     return (
       <div className="flex h-dvh w-full items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <Loader className="h-10 w-10 animate-spin text-orange-500" />
+          <Loader className="h-10 w-10 animate-spin text-primary" />
           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">
             Synchronisation de la commande...
           </p>
@@ -403,7 +403,7 @@ function TrackOrderContent() {
 
           {/* Fiche Livreur */}
           <div className="yk-card flex items-start gap-3.5 p-4">
-            <div className="h-11 w-11 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0 text-orange-500">
+            <div className="h-11 w-11 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0 text-primary">
               <Bike className="h-5 w-5" />
             </div>
             <div className="flex-1 min-w-0">
@@ -414,7 +414,7 @@ function TrackOrderContent() {
                 {livreur?.nom || "En attente d'assignation…"}
               </p>
               {livreurDistance !== null ? (
-                <p className="text-xs font-bold text-orange-500 mt-1">
+                <p className="text-xs font-bold text-primary mt-1">
                   À {formatDistance(livreurDistance)} · arrivée estimée ~{estimateArrivalMinutes(livreurDistance)} min
                 </p>
               ) : livreurPosition && !isLivreurLive && livreurPosition.updatedAt ? (
@@ -422,7 +422,7 @@ function TrackOrderContent() {
                   Signal perdu {formatPositionAge(livreurPosition.updatedAt, now)}
                 </p>
               ) : livreurPosition ? (
-                <p className="text-xs font-bold text-orange-500 animate-pulse mt-1">En mouvement…</p>
+                <p className="text-xs font-bold text-primary animate-pulse mt-1">En mouvement…</p>
               ) : (
                 <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted-foreground">
                   Localisation disponible dès la prise en charge
@@ -528,7 +528,7 @@ export default function TrackOrderPage() {
     <React.Suspense
       fallback={
         <div className="flex h-dvh w-full items-center justify-center">
-          <Loader className="h-12 w-12 animate-spin text-orange-500" />
+          <Loader className="h-12 w-12 animate-spin text-primary" />
         </div>
       }
     >

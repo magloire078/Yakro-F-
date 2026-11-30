@@ -149,7 +149,7 @@ export default function EditProfilePage() {
                         <Button
                             type="submit"
                             disabled={isSubmitting}
-                            className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black italic uppercase tracking-widest rounded-2xl shadow-2xl shadow-primary/20 transition-all"
+                            className="w-full h-14 bg-primary hover:bg-primary/90 text-primary-foreground font-black italic uppercase tracking-widest rounded-2xl shadow-2xl shadow-primary/20 transition-all"
                         >
                             {isSubmitting && <Loader className="mr-2 h-4 w-4 animate-spin" />}
                             Enregistrer les modifications

@@ -112,10 +112,10 @@ export function LivreurManager({ users, orders }: LivreurManagerProps) {
                 <div className="space-y-2">
                     <div className="flex items-center gap-3">
                         <div className="p-2 bg-orange-500/10 border border-orange-500/20 rounded-xl">
-                            <Bike className="h-5 w-5 text-orange-500" />
+                            <Bike className="h-5 w-5 text-primary" />
                         </div>
                         <h2 className="text-3xl md:text-4xl font-black italic uppercase tracking-tighter text-foreground leading-none">
-                            Gestion des <span className="text-orange-500 italic">Livreurs</span>
+                            Gestion des <span className="text-primary italic">Livreurs</span>
                         </h2>
                     </div>
                     <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500">
@@ -136,7 +136,7 @@ export function LivreurManager({ users, orders }: LivreurManagerProps) {
                             onClick={() => setView('list')}
                             className={cn(
                                 "h-10 px-6 rounded-xl font-black uppercase tracking-widest text-[10px] transition-all",
-                                view === 'list' ? "bg-orange-500 text-white shadow-lg" : "text-muted-foreground hover:bg-orange-500/10"
+                                view === 'list' ? "bg-primary text-primary-foreground shadow-lg" : "text-muted-foreground hover:bg-primary/10"
                             )}
                         >
                             <LayoutList className="h-4 w-4 mr-2" />
@@ -148,7 +148,7 @@ export function LivreurManager({ users, orders }: LivreurManagerProps) {
                             onClick={() => setView('map')}
                             className={cn(
                                 "h-10 px-6 rounded-xl font-black uppercase tracking-widest text-[10px] transition-all",
-                                view === 'map' ? "bg-orange-500 text-white shadow-lg" : "text-muted-foreground hover:bg-orange-500/10"
+                                view === 'map' ? "bg-primary text-primary-foreground shadow-lg" : "text-muted-foreground hover:bg-primary/10"
                             )}
                         >
                             <MapIcon className="h-4 w-4 mr-2" />
@@ -156,7 +156,7 @@ export function LivreurManager({ users, orders }: LivreurManagerProps) {
                         </Button>
                     </div>
 
-                    <Button variant="outline" className="h-14 w-14 rounded-2xl bg-card/50 border-border/50 hover:bg-orange-500/10 hover:text-orange-500 text-foreground transition-all">
+                    <Button variant="outline" className="h-14 w-14 rounded-2xl bg-card/50 border-border/50 hover:bg-orange-500/10 hover:text-primary text-foreground transition-all">
                         <Filter className="h-5 w-5" />
                     </Button>
                 </div>
@@ -195,10 +195,10 @@ export function LivreurManager({ users, orders }: LivreurManagerProps) {
                                                 <TableCell className="py-6 px-4">
                                                     <div className="flex items-center gap-4">
                                                         <Avatar className="h-12 w-12 rounded-2xl border border-border group-hover:border-orange-500/30 transition-all group-hover:scale-110 shadow-lg">
-                                                            <AvatarFallback className="bg-card dark:bg-white/10 text-xs font-black text-orange-500">{getInitials(livreur.nom || livreur.email)}</AvatarFallback>
+                                                            <AvatarFallback className="bg-card dark:bg-white/10 text-xs font-black text-primary">{getInitials(livreur.nom || livreur.email)}</AvatarFallback>
                                                         </Avatar>
                                                         <div className="flex flex-col gap-1 min-w-0">
-                                                            <span className="font-black text-sm text-foreground uppercase italic tracking-tight group-hover:text-orange-500 transition-colors">{livreur.nom || 'UNITÉ ANONYME'}</span>
+                                                            <span className="font-black text-sm text-foreground uppercase italic tracking-tight group-hover:text-primary transition-colors">{livreur.nom || 'UNITÉ ANONYME'}</span>
                                                             <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest truncate">{livreur.email}</span>
                                                         </div>
                                                     </div>
@@ -227,10 +227,10 @@ export function LivreurManager({ users, orders }: LivreurManagerProps) {
                                                     {livreur.latitude && livreur.longitude ? (
                                                         <div className="flex flex-col gap-1">
                                                             <div className="flex items-center gap-1.5 text-[10px] font-black text-muted-foreground uppercase tracking-widest">
-                                                                <MapPin className="h-2.5 w-2.5 text-orange-500" />
+                                                                <MapPin className="h-2.5 w-2.5 text-primary" />
                                                                 {livreur.latitude.toFixed(4)}, {livreur.longitude.toFixed(4)}
                                                             </div>
-                                                            <Button variant="link" onClick={() => setView('map')} className="h-auto p-0 text-[10px] font-black text-orange-500 uppercase tracking-widest justify-start">
+                                                            <Button variant="link" onClick={() => setView('map')} className="h-auto p-0 text-[10px] font-black text-primary uppercase tracking-widest justify-start">
                                                                 VOIR SUR CARTE
                                                             </Button>
                                                         </div>
@@ -241,13 +241,13 @@ export function LivreurManager({ users, orders }: LivreurManagerProps) {
                                                 <TableCell className="text-right py-6 px-4">
                                                     <DropdownMenu>
                                                         <DropdownMenuTrigger asChild>
-                                                            <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl hover:bg-orange-500/10 text-slate-500 hover:text-orange-500 border border-transparent hover:border-orange-500/20 transition-all hover:scale-110">
+                                                            <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl hover:bg-orange-500/10 text-slate-500 hover:text-primary border border-transparent hover:border-orange-500/20 transition-all hover:scale-110">
                                                                 <MoreHorizontal className="h-5 w-5" />
                                                             </Button>
                                                         </DropdownMenuTrigger>
                                                         <DropdownMenuContent align="end" className="w-64 bg-card/95 backdrop-blur-3xl border-border/50 rounded-2xl p-1 shadow-2xl text-foreground overflow-hidden">
                                                             <DropdownMenuItem
-                                                                className="rounded-xl gap-3 font-black uppercase italic tracking-tighter text-[10px] py-4 focus:bg-orange-500 focus:text-white cursor-pointer transition-colors"
+                                                                className="rounded-xl gap-3 font-black uppercase italic tracking-tighter text-[10px] py-4 focus:bg-primary focus:text-primary-foreground cursor-pointer transition-colors"
                                                                 onClick={() => handleToggleSuspension(livreur)}
                                                                 disabled={isUpdating === livreur.uid}
                                                             >

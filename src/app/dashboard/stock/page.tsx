@@ -177,7 +177,7 @@ export default function StockPage() {
                     <div className="pt-6">
                         <Button 
                             onClick={() => router.push('/dashboard/new-restaurant')}
-                            className="h-14 px-10 bg-primary text-white hover:bg-primary/90 rounded-2xl font-black italic tracking-tight text-base shadow-2xl transition-all hover:scale-105"
+                            className="h-14 px-10 bg-primary text-primary-foreground hover:bg-primary/90 rounded-2xl font-black italic tracking-tight text-base shadow-2xl transition-all hover:scale-105"
                         >
                             Inaugurer un Restaurant
                         </Button>
@@ -204,13 +204,13 @@ export default function StockPage() {
                         <TabsList className="bg-muted/50 dark:bg-white/5 h-12 md:h-14 p-1 w-full md:w-auto rounded-2xl border border-border dark:border-white/5">
                             <TabsTrigger 
                                 value="inventaire" 
-                                className="flex-1 md:flex-none h-full px-6 rounded-xl font-black italic text-[10px] md:text-xs data-[state=active]:bg-primary data-[state=active]:text-white transition-all"
+                                className="flex-1 md:flex-none h-full px-6 rounded-xl font-black italic text-[10px] md:text-xs data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all"
                             >
                                 Vision Globale
                             </TabsTrigger>
                             <TabsTrigger 
                                 value="courses" 
-                                className="flex-1 md:flex-none h-full px-6 rounded-xl font-black italic text-[10px] md:text-xs data-[state=active]:bg-primary data-[state=active]:text-white transition-all flex items-center justify-center gap-2"
+                                className="flex-1 md:flex-none h-full px-6 rounded-xl font-black italic text-[10px] md:text-xs data-[state=active]:bg-primary data-[state=active]:text-primary-foreground transition-all flex items-center justify-center gap-2"
                             >
                                 Liste
                                 {stats.low + stats.critical > 0 && (
@@ -223,7 +223,7 @@ export default function StockPage() {
                         
                         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
                             <DialogTrigger asChild>
-                                <Button className="w-full md:w-auto h-12 md:h-14 px-8 bg-primary hover:bg-primary/90 text-white rounded-2xl font-black italic tracking-tight transition-all hover:scale-105 active:scale-95 shadow-xl shadow-primary/20">
+                                <Button className="w-full md:w-auto h-12 md:h-14 px-8 bg-primary hover:bg-primary/90 text-primary-foreground rounded-2xl font-black italic tracking-tight transition-all hover:scale-105 active:scale-95 shadow-xl shadow-primary/20">
                                     <Plus className="mr-2 h-4 w-4" />
                                     Nouvelle Acquisition
                                 </Button>
@@ -562,7 +562,7 @@ export default function StockPage() {
                                 </div>
                                 <Button 
                                     onClick={() => (document.querySelector('[value="courses"]') as HTMLElement)?.click()}
-                                    className="w-full md:w-auto h-12 md:h-14 px-8 bg-primary hover:bg-primary/90 text-white rounded-xl font-black italic tracking-tight text-base shadow-xl transition-all hover:scale-105 active:scale-95"
+                                    className="w-full md:w-auto h-12 md:h-14 px-8 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-black italic tracking-tight text-base shadow-xl transition-all hover:scale-105 active:scale-95"
                                 >
                                     Générer Liste de Frais
                                 </Button>

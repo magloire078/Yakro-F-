@@ -167,7 +167,7 @@ export default function BoostPage() {
                         <p className="text-muted-foreground font-medium mb-10 text-lg italic uppercase tracking-wider">
                             Enrôlez un établissement pour activer la propulsion.
                         </p>
-                        <Button asChild className="h-14 sm:h-16 px-6 sm:px-12 bg-primary hover:bg-primary/90 text-white rounded-2xl font-black italic uppercase tracking-tighter text-base sm:text-lg shadow-[0_20px_40px_rgba(249,115,22,0.2)] transition-all hover:scale-105">
+                        <Button asChild className="h-14 sm:h-16 px-6 sm:px-12 bg-primary hover:bg-primary/90 text-primary-foreground rounded-2xl font-black italic uppercase tracking-tighter text-base sm:text-lg shadow-[0_20px_40px_rgba(249,115,22,0.2)] transition-all hover:scale-105">
                             <Link href="/dashboard/new-restaurant">Créer mon premier Restaurant</Link>
                         </Button>
                     </div>

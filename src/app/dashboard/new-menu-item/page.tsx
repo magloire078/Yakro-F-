@@ -248,7 +248,7 @@ export default function NewMenuItemPage() {
                             className={cn(
                                 "px-4 sm:px-6 py-2 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider transition-all",
                                 mode === 'manual'
-                                    ? "bg-primary text-white shadow-md shadow-primary/25"
+                                    ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
                                     : "text-muted-foreground hover:text-foreground"
                             )}
                         >
@@ -261,7 +261,7 @@ export default function NewMenuItemPage() {
                             className={cn(
                                 "px-4 sm:px-6 py-2 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider transition-all",
                                 mode === 'ai'
-                                    ? "bg-primary text-white shadow-md shadow-primary/25"
+                                    ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
                                     : "text-muted-foreground hover:text-foreground"
                             )}
                         >
@@ -320,7 +320,7 @@ export default function NewMenuItemPage() {
                                 <Button 
                                     type="submit" 
                                     disabled={loading || !selectedRestaurant} 
-                                    className="h-12 flex-1 bg-primary hover:bg-primary/90 text-white rounded-xl font-black uppercase text-xs tracking-wider shadow-lg shadow-primary/20"
+                                    className="h-12 flex-1 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-black uppercase text-xs tracking-wider shadow-lg shadow-primary/20"
                                 >
                                     {loading ? <Loader className="animate-spin mr-2 h-4 w-4" /> : <Flame className="mr-2 h-4 w-4" />}
                                     Publier sur la Carte
@@ -381,7 +381,7 @@ export default function NewMenuItemPage() {
                             <Button
                                 onClick={handleGenerateItem}
                                 disabled={loading || !description}
-                                className="mt-10 h-16 w-full bg-primary hover:bg-primary/90 text-white rounded-xl font-black italic uppercase tracking-tighter text-lg transition-all group overflow-hidden relative"
+                                className="mt-10 h-16 w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-black italic uppercase tracking-tighter text-lg transition-all group overflow-hidden relative"
                             >
                                 <AnimatePresence mode="wait">
                                     {loading ? (
@@ -466,7 +466,7 @@ export default function NewMenuItemPage() {
                                                     {imageLoading ? 'Visualisation...' : 'Générer Visuel IA'}
                                                 </Button>
                                                 
-                                                <Button type="submit" disabled={loading} className="h-14 flex-1 bg-primary hover:bg-primary/90 text-white rounded-xl font-black italic uppercase tracking-tighter shadow-[0_0_20px_rgba(249,115,22,0.2)]">
+                                                <Button type="submit" disabled={loading} className="h-14 flex-1 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-black italic uppercase tracking-tighter shadow-[0_0_20px_rgba(249,115,22,0.2)]">
                                                     {loading ? <Loader className="animate-spin mr-3 h-5 w-5" /> : <Flame className="mr-3 h-5 w-5" />}
                                                     Inscrire au Menu
                                                 </Button>

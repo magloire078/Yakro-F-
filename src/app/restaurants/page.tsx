@@ -250,7 +250,7 @@ function RestaurantPageContent() {
             {/* Bandeau infos */}
             <div className="scrollbar-hide mt-3 flex gap-2 overflow-x-auto px-2 pb-1 sm:px-6">
                 <span className="yk-chip shrink-0">
-                    <Clock className="h-3.5 w-3.5 text-orange-500" /> {restaurant.tempsDeLivraison} min
+                    <Clock className="h-3.5 w-3.5 text-primary" /> {restaurant.tempsDeLivraison} min
                 </span>
                 <span className="yk-chip shrink-0">
                     <Bike className="h-3.5 w-3.5 text-emerald-500" /> Livraison{' '}
@@ -331,7 +331,7 @@ function RestaurantPageContent() {
                                                 <Button 
                                                     onClick={handleGenerateReviews} 
                                                     disabled={loadingAiReviews}
-                                                    className="bg-primary hover:bg-primary/90 text-white rounded-xl sm:rounded-2xl h-10 sm:h-12 px-5 sm:px-6 font-bold uppercase tracking-wider text-xs shadow-md"
+                                                    className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl sm:rounded-2xl h-10 sm:h-12 px-5 sm:px-6 font-bold uppercase tracking-wider text-xs shadow-md"
                                                 >
                                                     {loadingAiReviews ? <Loader className="animate-spin mr-1.5 h-3.5 w-3.5" /> : <Wand2 className="mr-1.5 h-3.5 w-3.5" />}
                                                     Simuler l&apos;ambiance

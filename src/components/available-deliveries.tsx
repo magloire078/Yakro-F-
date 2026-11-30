@@ -196,7 +196,7 @@ export function AvailableDeliveries({
                 </div>
 
                 <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-card/70 dark:bg-white/5 border border-border dark:border-white/10 backdrop-blur-xl shadow-sm">
-                    <div className="flex items-center gap-1.5 mb-1 text-orange-500">
+                    <div className="flex items-center gap-1.5 mb-1 text-primary">
                         <PackageCheck className="h-3.5 w-3.5" />
                         <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-muted-foreground">Livrées Aujourd&apos;hui</span>
                     </div>
@@ -225,7 +225,7 @@ export function AvailableDeliveries({
                     <Button 
                         variant="default" 
                         size="default" 
-                        className="h-11 sm:h-12 px-4 bg-primary hover:bg-primary/90 text-white font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl shadow-md shadow-primary/20 transition-all hover:scale-[1.01]"
+                        className="h-11 sm:h-12 px-4 bg-primary hover:bg-primary/90 text-primary-foreground font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl shadow-md shadow-primary/20 transition-all hover:scale-[1.01]"
                         onClick={() => setIsScannerOpen(true)}
                     >
                         <ScanLine className="mr-2 h-4 w-4" />
@@ -249,8 +249,8 @@ export function AvailableDeliveries({
                                             <div className="flex items-center gap-2">
                                                 <p className="font-headline font-black text-sm sm:text-base text-foreground leading-tight truncate">{delivery.nomRestaurant}</p>
                                                 {delivery.prioritaire && (
-                                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-orange-500/10 text-orange-600 text-[8px] sm:text-[9px] font-black uppercase tracking-widest border border-orange-500/20 shrink-0">
-                                                        <Crown className="h-2.5 w-2.5 text-orange-500" /> Prioritaire
+                                                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-orange-500/10 text-primary text-[8px] sm:text-[9px] font-black uppercase tracking-widest border border-orange-500/20 shrink-0">
+                                                        <Crown className="h-2.5 w-2.5 text-primary" /> Prioritaire
                                                     </span>
                                                 )}
                                             </div>
@@ -282,7 +282,7 @@ export function AvailableDeliveries({
 
                                    <div className="flex items-center justify-between text-[11px] gap-2 flex-wrap">
                                         {delivery.paiement.mode === 'especes' ? (
-                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-orange-500/10 text-orange-600 font-bold text-[9px] sm:text-[10px] border border-orange-500/20">
+                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-orange-500/10 text-primary font-bold text-[9px] sm:text-[10px] border border-orange-500/20">
                                                 💵 Espèces à encaisser : {delivery.total.toLocaleString('fr-FR')} F
                                             </span>
                                         ) : (
@@ -295,7 +295,7 @@ export function AvailableDeliveries({
                                    <Button
                                      onClick={() => handleAccept(delivery)}
                                      disabled={isAccepting !== null || !canTransitionOrder(delivery.statut, 'En Route', 'livreur')}
-                                     className="w-full h-11 text-xs sm:text-sm font-black uppercase tracking-wider bg-primary hover:bg-primary/90 text-white rounded-xl shadow-md transition-all hover:scale-[1.01]"
+                                     className="w-full h-11 text-xs sm:text-sm font-black uppercase tracking-wider bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl shadow-md transition-all hover:scale-[1.01]"
                                    >
                                      {isAccepting === delivery.id ? <Loader className="animate-spin h-4 w-4" /> : "Prendre la course"}
                                    </Button>

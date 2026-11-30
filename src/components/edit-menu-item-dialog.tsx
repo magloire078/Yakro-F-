@@ -158,7 +158,7 @@ export function EditMenuItemDialog({ isOpen, onClose, menuItem }: EditMenuItemDi
               <Button 
                 type="submit" 
                 disabled={isSubmitting}
-                className="h-14 px-8 bg-primary hover:bg-primary/90 text-white rounded-none font-black italic uppercase tracking-tighter transition-all duration-500 hover:scale-105 shadow-[0_0_20px_rgba(249,115,22,0.2)]"
+                className="h-14 px-8 bg-primary hover:bg-primary/90 text-primary-foreground rounded-none font-black italic uppercase tracking-tighter transition-all duration-500 hover:scale-105 shadow-[0_0_20px_rgba(249,115,22,0.2)]"
               >
                 {isSubmitting ? (
                   <Loader className="h-5 w-5 animate-spin mr-2" />

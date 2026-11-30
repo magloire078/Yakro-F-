@@ -246,7 +246,7 @@ export function RestaurantManager() {
                                                     </Button>
                                                 </DropdownMenuTrigger>
                                                 <DropdownMenuContent align="end" aria-label="Menu d'actions" className="w-64 bg-card/95 backdrop-blur-3xl border-border/50 rounded-2xl p-1 shadow-2xl text-foreground overflow-hidden">
-                                                    <DropdownMenuItem asChild className="rounded-xl gap-3 font-black uppercase italic tracking-tighter text-[10px] py-4 focus:bg-primary focus:text-white cursor-pointer transition-colors">
+                                                    <DropdownMenuItem asChild className="rounded-xl gap-3 font-black uppercase italic tracking-tighter text-[10px] py-4 focus:bg-primary focus:text-primary-foreground cursor-pointer transition-colors">
                                                         <Link href={`/restaurants?id=${restaurant.id}`}>
                                                             <ExternalLink className="h-4 w-4" />
                                                             Accéder à la Vitrine

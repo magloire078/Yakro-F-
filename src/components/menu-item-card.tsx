@@ -28,7 +28,7 @@ export function MenuItemCard({ item }: MenuItemCardProps) {
           </p>
         )}
         <p className="mt-auto pt-2">
-          <span className="yk-display text-[16px] text-[#C2410C] dark:text-orange-400">
+          <span className="yk-display text-[16px] text-[#C2410C] dark:text-primary">
             {formatFcfa(item.prix)}
           </span>
         </p>

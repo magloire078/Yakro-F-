@@ -183,7 +183,7 @@ export default function MyRestaurantsPage() {
                                             <Button 
                                                 variant="outline" 
                                                 asChild 
-                                                className="flex-1 rounded-lg md:rounded-2xl border-border bg-card hover:bg-primary hover:border-primary hover:text-white transition-all duration-300 font-black uppercase tracking-tighter text-[9px] md:text-[11px] h-8 sm:h-10 md:h-14 px-1"
+                                                className="flex-1 rounded-lg md:rounded-2xl border-border bg-card hover:bg-primary hover:border-primary hover:text-primary-foreground transition-all duration-300 font-black uppercase tracking-tighter text-[9px] md:text-[11px] h-8 sm:h-10 md:h-14 px-1"
                                             >
                                                 <Link href={`/dashboard/my-restaurants/edit?id=${restaurant.id}`}>
                                                     <Edit className="h-2.5 w-2.5 sm:h-3 sm:w-3 mr-1" />
@@ -238,7 +238,7 @@ export default function MyRestaurantsPage() {
 
             {/* Desktop Action Button */}
             <div className="hidden md:flex justify-center mt-8">
-                <Button asChild className="h-14 px-6 sm:px-12 bg-primary hover:bg-primary/90 text-white rounded-2xl font-black italic uppercase tracking-tighter text-base sm:text-lg shadow-[0_20px_40px_rgba(249,115,22,0.2)] transition-all duration-500 hover:scale-105 active:scale-95 group">
+                <Button asChild className="h-14 px-6 sm:px-12 bg-primary hover:bg-primary/90 text-primary-foreground rounded-2xl font-black italic uppercase tracking-tighter text-base sm:text-lg shadow-[0_20px_40px_rgba(249,115,22,0.2)] transition-all duration-500 hover:scale-105 active:scale-95 group">
                     <Link href="/dashboard/new-restaurant" className="flex items-center gap-4">
                         <Plus className="h-6 w-6 group-hover:rotate-90 transition-transform duration-500" />
                         Établir un Restaurant
@@ -248,7 +248,7 @@ export default function MyRestaurantsPage() {
 
             {/* Persistent FAB for Mobile */}
             <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-50 md:hidden">
-                <Button asChild className="h-16 w-16 bg-primary hover:bg-primary/90 text-white rounded-full shadow-[0_20px_40px_rgba(249,115,22,0.4)] p-0 border-4 border-background">
+                <Button asChild className="h-16 w-16 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full shadow-[0_20px_40px_rgba(249,115,22,0.4)] p-0 border-4 border-background">
                     <Link href="/dashboard/new-restaurant" className="flex items-center justify-center">
                         <Plus className="h-8 w-8" />
                     </Link>
@@ -279,7 +279,7 @@ export default function MyRestaurantsPage() {
                     <AlertDialogFooter className="mt-8 md:mt-10 gap-3 md:gap-4">
                         <AlertDialogCancel className="rounded-xl border-border dark:border-white/10 bg-muted/50 dark:bg-white/5 hover:bg-muted dark:hover:bg-white/10 text-foreground uppercase font-bold tracking-widest text-[9px] md:text-[10px] h-10 md:h-12">ANNULER</AlertDialogCancel>
                         {restaurantToDelete && menuItems.some(p => p.restaurantId === restaurantToDelete.id) ? (
-                            <AlertDialogAction asChild className="rounded-xl bg-primary hover:bg-primary/90 text-white uppercase font-black tracking-widest text-[9px] md:text-[10px] h-10 md:h-12">
+                            <AlertDialogAction asChild className="rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground uppercase font-black tracking-widest text-[9px] md:text-[10px] h-10 md:h-12">
                                 <Link href="/dashboard/menu">GÉRER LE MENU</Link>
                             </AlertDialogAction>
                         ) : (

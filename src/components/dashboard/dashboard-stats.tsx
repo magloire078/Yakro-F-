@@ -34,7 +34,7 @@ export function DashboardStats({ items, className }: DashboardStatsProps) {
                             <div className="flex items-center gap-1.5 mb-1.5 opacity-60 group-hover:opacity-100 transition-opacity duration-300">
                                 {item.icon && <item.icon className={cn(
                                     "h-2.5 w-2.5 md:h-3 md:w-3",
-                                    item.color === 'orange' ? "text-orange-500" :
+                                    item.color === 'orange' ? "text-primary" :
                                     item.color === 'emerald' ? "text-emerald-500" :
                                     "text-muted-foreground"
                                 )} />}
@@ -50,7 +50,7 @@ export function DashboardStats({ items, className }: DashboardStatsProps) {
                             <div className="flex items-center gap-1 relative">
                                 <p className={cn(
                                     "text-xl md:text-3xl lg:text-5xl font-black text-foreground tracking-tighter transition-all duration-500 group-hover:scale-110",
-                                    item.color === 'orange' && "group-hover:text-orange-500",
+                                    item.color === 'orange' && "group-hover:text-primary",
                                     item.color === 'emerald' && "group-hover:text-emerald-500 text-emerald-400"
                                 )}>
                                     {typeof item.value === 'number' ? item.value.toLocaleString('fr-FR') : item.value}

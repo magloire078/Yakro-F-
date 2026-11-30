@@ -240,7 +240,7 @@ export default function DashboardOrdersPage() {
                         <Button
                             onClick={() => handleAcceptOrder(order)}
                             disabled={isUpdating === order.id}
-                            className="flex-1 h-10 sm:h-11 bg-primary hover:bg-primary/90 text-white rounded-xl font-black italic uppercase tracking-wider transition-all duration-300 hover:scale-[1.01] active:scale-95 shadow-md shadow-primary/20 text-xs border-none"
+                            className="flex-1 h-10 sm:h-11 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-black italic uppercase tracking-wider transition-all duration-300 hover:scale-[1.01] active:scale-95 shadow-md shadow-primary/20 text-xs border-none"
                         >
                             {isUpdating === order.id ? <Loader className="h-4 w-4 animate-spin" /> : <ChefHat className="mr-2 w-4 h-4" />}
                             Lancer la Préparation
@@ -367,7 +367,7 @@ export default function DashboardOrdersPage() {
                             onClick={() => setActiveTab('tous')}
                             className={`px-3 py-1 rounded-lg text-2xs font-black uppercase tracking-wider transition-all ${
                                 activeTab === 'tous'
-                                    ? 'bg-primary text-white shadow-sm'
+                                    ? 'bg-primary text-primary-foreground shadow-sm'
                                     : 'text-muted-foreground hover:text-foreground'
                             }`}
                         >
@@ -378,7 +378,7 @@ export default function DashboardOrdersPage() {
                             onClick={() => setActiveTab('nouveaux')}
                             className={`px-3 py-1 rounded-lg text-2xs font-black uppercase tracking-wider transition-all ${
                                 activeTab === 'nouveaux'
-                                    ? 'bg-orange-500 text-white shadow-sm'
+                                    ? 'bg-primary text-primary-foreground shadow-sm'
                                     : 'text-muted-foreground hover:text-foreground'
                             }`}
                         >

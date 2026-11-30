@@ -176,7 +176,7 @@ export default function CouponsPage() {
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
               <Button
-                className="rounded-xl sm:rounded-2xl h-12 sm:h-14 px-6 sm:px-8 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-xs sm:text-sm shadow-lg shadow-primary/20 shrink-0"
+                className="rounded-xl sm:rounded-2xl h-12 sm:h-14 px-6 sm:px-8 bg-primary hover:bg-primary/90 text-primary-foreground font-black uppercase tracking-widest text-xs sm:text-sm shadow-lg shadow-primary/20 shrink-0"
                 disabled={myRestaurants.length === 0}
               >
                 <Plus className="mr-2 h-4 w-4" /> Nouveau Code

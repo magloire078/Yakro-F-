@@ -378,7 +378,7 @@ export default function AdminPage() {
                             </Link>
                         </Button>
                         
-                        <Button onClick={() => setIsAddUserDialogOpen(true)} className="h-9 sm:h-10 px-3.5 sm:px-5 bg-primary hover:bg-primary/90 text-white rounded-xl font-body font-bold tracking-tight shadow-[0_15px_30px_rgba(249,115,22,0.2)] transition-all hover:scale-105 text-xs">
+                        <Button onClick={() => setIsAddUserDialogOpen(true)} className="h-9 sm:h-10 px-3.5 sm:px-5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl font-body font-bold tracking-tight shadow-[0_15px_30px_rgba(249,115,22,0.2)] transition-all hover:scale-105 text-xs">
                             <UserPlus className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4" />
                             Enrôler Citoyen
                         </Button>
@@ -434,7 +434,7 @@ export default function AdminPage() {
                                     <TabsTrigger 
                                         key={tab.id}
                                         value={tab.id} 
-                                        className="h-8 sm:h-10 px-2.5 sm:px-4 md:px-5 shrink-0 rounded-lg sm:rounded-xl data-[state=active]:bg-primary data-[state=active]:text-white font-body font-bold text-[10px] sm:text-[11px] transition-all data-[state=active]:shadow-[0_10px_20px_rgba(249,115,22,0.3)] hover:bg-card/50 dark:hover:bg-white/5"
+                                        className="h-8 sm:h-10 px-2.5 sm:px-4 md:px-5 shrink-0 rounded-lg sm:rounded-xl data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-body font-bold text-[10px] sm:text-[11px] transition-all data-[state=active]:shadow-[0_10px_20px_rgba(249,115,22,0.3)] hover:bg-card/50 dark:hover:bg-white/5"
                                     >
                                         <tab.icon className="h-3.5 w-3.5 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
                                         {tab.label}
@@ -521,7 +521,7 @@ export default function AdminPage() {
                                                 <Button 
                                                     onClick={() => setLogDisplayLimit(prev => prev + 50)}
                                                     variant="outline"
-                                                    className="rounded-2xl border-border dark:border-white/10 hover:bg-primary hover:text-white font-body font-bold text-[10px] h-12 px-8 transition-all hover:scale-105"
+                                                    className="rounded-2xl border-border dark:border-white/10 hover:bg-primary hover:text-primary-foreground font-body font-bold text-[10px] h-12 px-8 transition-all hover:scale-105"
                                                 >
                                                     Charger plus de journaux
                                                 </Button>
@@ -547,7 +547,7 @@ export default function AdminPage() {
                                                         placeholder="Rechercher un citoyen..."
                                                         className="h-10 sm:h-12 bg-card/50 dark:bg-white/5 border-border dark:border-white/5 rounded-xl sm:rounded-2xl text-[10px] sm:text-xs font-body font-medium tracking-wide flex-1 min-w-0 md:min-w-[200px] focus:ring-primary/50"
                                                     />
-                                                    <Button onClick={() => setIsAddUserDialogOpen(true)} className="h-10 sm:h-12 px-4 sm:px-6 bg-primary hover:bg-primary/90 text-white rounded-xl sm:rounded-2xl font-body font-bold text-xs tracking-tight transition-all hover:scale-105 shadow-xl whitespace-nowrap">
+                                                    <Button onClick={() => setIsAddUserDialogOpen(true)} className="h-10 sm:h-12 px-4 sm:px-6 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl sm:rounded-2xl font-body font-bold text-xs tracking-tight transition-all hover:scale-105 shadow-xl whitespace-nowrap">
                                                         <UserPlus className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4" />
                                                         NOUVEAU
                                                     </Button>
@@ -586,9 +586,9 @@ export default function AdminPage() {
                                                                             <SelectValue />
                                                                         </SelectTrigger>
                                                                         <SelectContent className="bg-popover/95 backdrop-blur-3xl border-border text-foreground rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl">
-                                                                            <SelectItem value="SuperAdmin" className="focus:bg-primary focus:text-white text-[10px] font-body font-bold tracking-widest py-2.5 sm:py-3 cursor-pointer">SUPERADMIN</SelectItem>
-                                                                            <SelectItem value="Admin" className="focus:bg-primary focus:text-white text-[10px] font-body font-bold tracking-widest py-2.5 sm:py-3 cursor-pointer">ADMIN</SelectItem>
-                                                                            <SelectItem value="User" className="focus:bg-primary focus:text-white text-[10px] font-body font-bold tracking-widest py-2.5 sm:py-3 cursor-pointer">USER</SelectItem>
+                                                                            <SelectItem value="SuperAdmin" className="focus:bg-primary focus:text-primary-foreground text-[10px] font-body font-bold tracking-widest py-2.5 sm:py-3 cursor-pointer">SUPERADMIN</SelectItem>
+                                                                            <SelectItem value="Admin" className="focus:bg-primary focus:text-primary-foreground text-[10px] font-body font-bold tracking-widest py-2.5 sm:py-3 cursor-pointer">ADMIN</SelectItem>
+                                                                            <SelectItem value="User" className="focus:bg-primary focus:text-primary-foreground text-[10px] font-body font-bold tracking-widest py-2.5 sm:py-3 cursor-pointer">USER</SelectItem>
                                                                         </SelectContent>
                                                                     </Select>
                                                                 </TableCell>
@@ -620,7 +620,7 @@ export default function AdminPage() {
                                                     <Button 
                                                         onClick={() => setUserDisplayLimit(prev => prev + 20)}
                                                         variant="outline"
-                                                        className="rounded-xl sm:rounded-2xl border-border dark:border-white/10 hover:bg-primary hover:text-white font-body font-bold text-[10px] h-10 sm:h-12 px-6 sm:px-8 transition-all hover:scale-105"
+                                                        className="rounded-xl sm:rounded-2xl border-border dark:border-white/10 hover:bg-primary hover:text-primary-foreground font-body font-bold text-[10px] h-10 sm:h-12 px-6 sm:px-8 transition-all hover:scale-105"
                                                     >
                                                         Charger plus d&apos;utilisateurs
                                                     </Button>

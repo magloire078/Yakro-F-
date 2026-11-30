@@ -169,11 +169,11 @@ export function MenuItemForm({
                                         </SelectTrigger>
                                     </FormControl>
                                     <SelectContent className="bg-card border-border text-foreground rounded-xl shadow-xl">
-                                        <SelectItem value="Entrées" className="focus:bg-primary focus:text-white uppercase font-bold text-[10px] tracking-widest py-3 cursor-pointer">Entrées</SelectItem>
-                                        <SelectItem value="Plats" className="focus:bg-primary focus:text-white uppercase font-bold text-[10px] tracking-widest py-3 cursor-pointer">Plats</SelectItem>
-                                        <SelectItem value="Desserts" className="focus:bg-primary focus:text-white uppercase font-bold text-[10px] tracking-widest py-3 cursor-pointer">Desserts</SelectItem>
-                                        <SelectItem value="Boissons" className="focus:bg-primary focus:text-white uppercase font-bold text-[10px] tracking-widest py-3 cursor-pointer">Boissons</SelectItem>
-                                        <SelectItem value="Autres" className="focus:bg-primary focus:text-white uppercase font-bold text-[10px] tracking-widest py-3 cursor-pointer">Autres</SelectItem>
+                                        <SelectItem value="Entrées" className="focus:bg-primary focus:text-primary-foreground uppercase font-bold text-[10px] tracking-widest py-3 cursor-pointer">Entrées</SelectItem>
+                                        <SelectItem value="Plats" className="focus:bg-primary focus:text-primary-foreground uppercase font-bold text-[10px] tracking-widest py-3 cursor-pointer">Plats</SelectItem>
+                                        <SelectItem value="Desserts" className="focus:bg-primary focus:text-primary-foreground uppercase font-bold text-[10px] tracking-widest py-3 cursor-pointer">Desserts</SelectItem>
+                                        <SelectItem value="Boissons" className="focus:bg-primary focus:text-primary-foreground uppercase font-bold text-[10px] tracking-widest py-3 cursor-pointer">Boissons</SelectItem>
+                                        <SelectItem value="Autres" className="focus:bg-primary focus:text-primary-foreground uppercase font-bold text-[10px] tracking-widest py-3 cursor-pointer">Autres</SelectItem>
                                     </SelectContent>
                                 </Select>
                                 <FormMessage className="text-[10px] uppercase font-bold text-red-500" />
@@ -349,7 +349,7 @@ export function MenuItemForm({
                                                         <SelectItem 
                                                             key={stock.id} 
                                                             value={stock.id}
-                                                            className="focus:bg-primary focus:text-white uppercase font-bold text-[10px] tracking-widest py-3 cursor-pointer"
+                                                            className="focus:bg-primary focus:text-primary-foreground uppercase font-bold text-[10px] tracking-widest py-3 cursor-pointer"
                                                         >
                                                             {stock.nom} ({stock.quantite} {stock.unite} restants)
                                                         </SelectItem>

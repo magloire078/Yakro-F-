@@ -88,7 +88,7 @@ export function CurrentDelivery({ order, onCompleteDelivery }: CurrentDeliveryPr
                             <Crown className="w-3.5 h-3.5 mr-1" /> Prioritaire VIP
                         </Badge>
                     )}
-                    <Badge variant="default" className="bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs">
+                    <Badge variant="default" className="bg-primary hover:bg-orange-600 text-primary-foreground font-bold text-xs">
                         En Route
                     </Badge>
                 </div>
@@ -201,11 +201,11 @@ export function CurrentDelivery({ order, onCompleteDelivery }: CurrentDeliveryPr
                     {/* Étapes du trajet */}
                     <div className="p-3.5 rounded-xl bg-muted/40 dark:bg-white/[0.02] border border-border/40 space-y-3">
                         <div className="flex items-start gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0 text-orange-500">
+                            <div className="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0 text-primary">
                                 <ChefHat className="h-4 w-4" />
                             </div>
                             <div className="min-w-0">
-                                <p className="text-xs uppercase font-black text-orange-500 tracking-wider">1. Récupération</p>
+                                <p className="text-xs uppercase font-black text-primary tracking-wider">1. Récupération</p>
                                 <p className="font-bold text-sm text-foreground truncate">{order.nomRestaurant}</p>
                                 <p className="text-xs text-muted-foreground line-clamp-1">{order.adresseRestaurant}</p>
                             </div>

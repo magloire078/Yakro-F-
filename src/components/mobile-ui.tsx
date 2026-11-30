@@ -58,7 +58,7 @@ export function Dock({
     );
     const classes = cn(
       'flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-1.5 transition-colors',
-      actif ? 'text-[#C2410C] dark:text-orange-400' : 'text-[#8A8078] dark:text-white/45'
+      actif ? 'text-[#C2410C] dark:text-primary' : 'text-[#8A8078] dark:text-white/45'
     );
     if (item.href) {
       return (
@@ -145,7 +145,7 @@ export function SectionHeader({
   className?: string;
 }) {
   const actionClasses =
-    'inline-flex min-h-[40px] shrink-0 items-center gap-0.5 text-[12px] font-bold text-[#C2410C] dark:text-orange-400';
+    'inline-flex min-h-[40px] shrink-0 items-center gap-0.5 text-[12px] font-bold text-[#C2410C] dark:text-primary';
   return (
     <div className={cn('flex items-center justify-between gap-3', className)}>
       <h2 className="yk-display text-[22px] leading-tight">{title}</h2>
@@ -198,7 +198,7 @@ export function MetaRow({
     >
       {temps !== undefined && (
         <span className="inline-flex items-center gap-1">
-          <Clock className="h-3.5 w-3.5 text-orange-500" />
+          <Clock className="h-3.5 w-3.5 text-primary" />
           {temps}
         </span>
       )}

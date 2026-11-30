@@ -35,7 +35,7 @@ export function Logo({ className, size = 'md', disableLink = false, compact = fa
       {!compact && (
         <div className="flex flex-col leading-none">
           <span className={cn("bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-slate-800 to-slate-700 dark:from-white dark:via-slate-100 dark:to-slate-300", sizes[size])}>
-            Yakro<span className="text-orange-500">F</span><span className="text-emerald-500 dark:text-emerald-400">ê</span>
+            Yakro<span className="text-primary">F</span><span className="text-emerald-500 dark:text-emerald-400">ê</span>
           </span>
           <div className="flex h-0.5 w-full rounded-full overflow-hidden mt-0.5 opacity-90 shadow-xs">
             <div className="flex-1 bg-orange-500" />

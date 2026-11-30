@@ -182,7 +182,7 @@ function CompleteProfileContent() {
             <Button
               type="submit"
               disabled={isSaving}
-              className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black italic uppercase tracking-widest rounded-2xl shadow-2xl shadow-primary/20 transition-all"
+              className="w-full h-14 bg-primary hover:bg-primary/90 text-primary-foreground font-black italic uppercase tracking-widest rounded-2xl shadow-2xl shadow-primary/20 transition-all"
             >
               {isSaving ? (
                 <>

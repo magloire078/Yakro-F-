@@ -59,7 +59,7 @@ export function OrderTrackingStepper({ status, className }: OrderTrackingStepper
           <span className="h-2 w-2 animate-ping rounded-full bg-orange-500" />
           <p className="yk-label">Progression en direct</p>
         </div>
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-400">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-[#C2410C] dark:text-primary">
           Étape {currentIndex + 1} / {ORDER_TRACKING_STEPS.length}
         </span>
       </div>
@@ -106,7 +106,7 @@ export function OrderTrackingStepper({ status, className }: OrderTrackingStepper
                   <p
                     className={cn(
                       'text-[9.5px] font-bold uppercase leading-tight tracking-tight sm:text-[11px]',
-                      isCurrent && 'font-black text-[#C2410C] dark:text-orange-400',
+                      isCurrent && 'font-black text-[#C2410C] dark:text-primary',
                       isCompleted && 'font-semibold text-foreground',
                       !isCompleted && !isCurrent && 'text-muted-foreground/50'
                     )}

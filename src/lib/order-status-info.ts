@@ -91,7 +91,7 @@ export function getStatusHeadline(status: Order['statut']): StatusHeadline {
       return {
         title: 'En cours de préparation',
         subtitle: 'Les cuisines s’activent pour mitonner vos plats',
-        accentColor: 'text-orange-500',
+        accentColor: 'text-primary',
       };
     case 'Prête':
       return {
@@ -103,7 +103,7 @@ export function getStatusHeadline(status: Order['statut']): StatusHeadline {
       return {
         title: 'Livreur en route',
         subtitle: 'Votre repas arrive à toute vitesse à votre adresse',
-        accentColor: 'text-orange-500',
+        accentColor: 'text-primary',
       };
     case 'Livrée':
       return {

@@ -67,7 +67,7 @@ export function RestaurantCard({
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2">
               <h3 className="yk-display truncate text-[17px] leading-tight">{restaurant.nom}</h3>
-              <ChevronRight className="h-4 w-4 shrink-0 text-[#C9C0B6] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-orange-500 dark:text-white/30" />
+              <ChevronRight className="h-4 w-4 shrink-0 text-[#C9C0B6] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-primary dark:text-white/30" />
             </div>
             <p className="mt-0.5 truncate text-[12px] font-medium text-[#8A8078] dark:text-white/45">
               {restaurant.cuisine}
@@ -176,12 +176,12 @@ export function RestaurantCard({
               <h3
                 className={cn(
                   'yk-display line-clamp-1 text-[15.5px] leading-tight transition-colors duration-200',
-                  'group-hover:text-orange-600 dark:group-hover:text-orange-400',
+                  'group-hover:text-primary dark:group-hover:text-orange-400',
                 )}
               >
                 {restaurant.nom}
               </h3>
-              <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-[#C9C0B6] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-orange-500 dark:text-white/30" />
+              <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-[#C9C0B6] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-primary dark:text-white/30" />
             </div>
 
             <p className="truncate text-[11.5px] font-medium text-[#8A8078] dark:text-white/45">
@@ -189,7 +189,7 @@ export function RestaurantCard({
             </p>
 
             {matchReason && (
-              <span className="inline-flex w-fit max-w-full items-center gap-1 rounded-full bg-orange-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#C2410C] dark:text-orange-400">
+              <span className="inline-flex w-fit max-w-full items-center gap-1 rounded-full bg-orange-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#C2410C] dark:text-primary">
                 <span aria-hidden="true">✨</span>
                 <span className="truncate">{matchReason}</span>
               </span>

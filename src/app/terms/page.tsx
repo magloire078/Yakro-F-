@@ -19,7 +19,7 @@ export default function TermsPage() {
           <Button
             variant="ghost"
             onClick={() => router.back()}
-            className="flex items-center gap-2 font-bold text-sm text-slate-700 dark:text-slate-300 hover:text-orange-600 dark:hover:text-orange-400"
+            className="flex items-center gap-2 font-bold text-sm text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-orange-400"
           >
             <ArrowLeft className="w-4 h-4" />
             Retour
@@ -30,7 +30,7 @@ export default function TermsPage() {
       {/* Main Content */}
       <main className="container max-w-4xl mx-auto py-12 px-4 sm:px-8">
         <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl border border-orange-200/50 dark:border-white/10 rounded-[2.5rem] p-6 sm:p-12 shadow-xl shadow-orange-500/5">
-          <div className="flex items-center gap-3 mb-4 text-orange-600 dark:text-orange-400">
+          <div className="flex items-center gap-3 mb-4 text-primary dark:text-primary">
             <Scale className="w-8 h-8" />
             <span className="text-xs font-black tracking-widest uppercase">Yakro Go • Juridique</span>
           </div>
@@ -45,7 +45,7 @@ export default function TermsPage() {
           <div className="space-y-8 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
             <section className="space-y-3">
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-orange-500/10 text-orange-600 text-xs font-black">1</span>
+                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-orange-500/10 text-primary text-xs font-black">1</span>
                 Objet et Présentation du Service
               </h2>
               <p>
@@ -55,7 +55,7 @@ export default function TermsPage() {
 
             <section className="space-y-3">
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-orange-500/10 text-orange-600 text-xs font-black">2</span>
+                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-orange-500/10 text-primary text-xs font-black">2</span>
                 Commandes et Paiement
               </h2>
               <p>
@@ -69,7 +69,7 @@ export default function TermsPage() {
 
             <section className="space-y-3">
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-orange-500/10 text-orange-600 text-xs font-black">3</span>
+                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-orange-500/10 text-primary text-xs font-black">3</span>
                 Engagements et Responsabilités
               </h2>
               <p>
@@ -79,7 +79,7 @@ export default function TermsPage() {
 
             <section className="space-y-3">
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-orange-500/10 text-orange-600 text-xs font-black">4</span>
+                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-orange-500/10 text-primary text-xs font-black">4</span>
                 Comportement et Respect
               </h2>
               <p>
@@ -89,22 +89,22 @@ export default function TermsPage() {
 
             <section className="space-y-3">
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-orange-500/10 text-orange-600 text-xs font-black">5</span>
+                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-orange-500/10 text-primary text-xs font-black">5</span>
                 Contact & Réclamations
               </h2>
               <p>
-                Pour toute réclamation, suggestion ou assistance, notre équipe support est joignable 7j/7 via notre conciergerie intégrée ou à l&apos;adresse <span className="text-orange-500 font-bold">contact@yakrofe.com</span>.
+                Pour toute réclamation, suggestion ou assistance, notre équipe support est joignable 7j/7 via notre conciergerie intégrée ou à l&apos;adresse <span className="text-primary font-bold">contact@yakrofe.com</span>.
               </p>
             </section>
           </div>
 
           <div className="mt-12 pt-8 border-t border-orange-200/40 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <Link href="/privacy" className="text-sm font-black text-orange-600 dark:text-orange-400 hover:underline">
+            <Link href="/privacy" className="text-sm font-black text-primary dark:text-primary hover:underline">
               Consulter la Politique de Confidentialité →
             </Link>
             <Button
               onClick={() => router.push('/login')}
-              className="bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl px-6"
+              className="bg-primary hover:bg-orange-600 text-primary-foreground font-bold rounded-xl px-6"
             >
               Retour à la connexion
             </Button>

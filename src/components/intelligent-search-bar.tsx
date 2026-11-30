@@ -202,7 +202,7 @@ export function IntelligentSearchBar({ onSearchChange, onInterpretedSearchChange
                 onClick={toggleListening}
                 className={cn(
                   "p-1.5 sm:p-2 rounded-full transition-all duration-300 relative",
-                  isListening ? "bg-primary text-white shadow-[0_0_15px_rgba(249,115,22,0.5)]" : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400"
+                  isListening ? "bg-primary text-primary-foreground shadow-[0_0_15px_rgba(249,115,22,0.5)]" : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400"
                 )}
                 title={isListening ? "Arrêter l'écoute" : "Recherche vocale"}
                 aria-label={isListening ? "Arrêter l'écoute" : "Recherche vocale"}

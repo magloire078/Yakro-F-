@@ -184,7 +184,7 @@ export function RestaurantForm({ onSubmit, initialData, isLoading, isGeneratingI
                                 size="sm"
                                 onClick={onGenerateImage}
                                 disabled={isGeneratingImage || isLoading}
-                                className="h-8 px-3 text-[9px] font-black uppercase tracking-widest text-orange-500 hover:text-orange-600 hover:bg-orange-500/5 gap-2"
+                                className="h-8 px-3 text-[9px] font-black uppercase tracking-widest text-primary hover:text-primary hover:bg-orange-500/5 gap-2"
                             >
                                 {isGeneratingImage ? <Loader className="h-3 w-3 animate-spin" /> : <Wand2 className="h-3 w-3" />}
                                 {isGeneratingImage ? 'Matérialisation...' : 'Générer avec IA'}
@@ -338,7 +338,7 @@ export function RestaurantForm({ onSubmit, initialData, isLoading, isGeneratingI
                             variant="outline"
                             onClick={handleGetLocation}
                             disabled={isFetchingLocation}
-                            className="rounded-xl border-border bg-card hover:bg-primary hover:border-primary hover:text-white transition-all duration-300 font-black uppercase tracking-tighter text-[11px] h-12 px-6 shadow-sm shrink-0"
+                            className="rounded-xl border-border bg-card hover:bg-primary hover:border-primary hover:text-primary-foreground transition-all duration-300 font-black uppercase tracking-tighter text-[11px] h-12 px-6 shadow-sm shrink-0"
                         >
                             {isFetchingLocation ? <Loader className="animate-spin h-4 w-4" /> : <MapPin className="h-4 w-4 mr-2" />}
                             Auto-Détection
@@ -403,7 +403,7 @@ export function RestaurantForm({ onSubmit, initialData, isLoading, isGeneratingI
                 <Button 
                     type="submit" 
                     disabled={isLoading} 
-                    className="w-full h-16 bg-primary hover:bg-primary/90 text-white font-black italic uppercase tracking-tighter text-xl rounded-2xl shadow-[0_20px_40px_rgba(249,115,22,0.2)] transition-all duration-500 hover:scale-[1.02] active:scale-[0.98]"
+                    className="w-full h-16 bg-primary hover:bg-primary/90 text-primary-foreground font-black italic uppercase tracking-tighter text-xl rounded-2xl shadow-[0_20px_40px_rgba(249,115,22,0.2)] transition-all duration-500 hover:scale-[1.02] active:scale-[0.98]"
                 >
                     {isLoading ? (
                         <Loader className="mr-3 h-6 w-6 animate-spin" />

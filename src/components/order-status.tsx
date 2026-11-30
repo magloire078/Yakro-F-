@@ -63,7 +63,7 @@ export function OrderStatus({ order, onNewOrder }: OrderStatusProps) {
         </div>
         <span
           className={cn(
-            'flex h-12 w-12 shrink-0 items-center justify-center rounded-[1.1rem] bg-orange-500/10 text-[#C2410C] dark:text-orange-400',
+            'flex h-12 w-12 shrink-0 items-center justify-center rounded-[1.1rem] bg-orange-500/10 text-[#C2410C] dark:text-primary',
             !isFinished && order.statut === 'En Route' && 'animate-pulse'
           )}
           aria-hidden="true"

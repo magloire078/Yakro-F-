@@ -64,7 +64,7 @@ export default function OrdersPage() {
                                 <p className="text-lg sm:text-xl font-black uppercase tracking-tight">Silence Gastronomique</p>
                                 <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider opacity-70">Votre table est encore vide</p>
                             </div>
-                            <Button asChild className="rounded-xl sm:rounded-2xl bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-wider px-6 sm:px-8 h-10 sm:h-12 hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20 text-xs sm:text-sm">
+                            <Button asChild className="rounded-xl sm:rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold uppercase tracking-wider px-6 sm:px-8 h-10 sm:h-12 hover:scale-105 active:scale-95 transition-all shadow-lg shadow-primary/20 text-xs sm:text-sm">
                                 <Link href="/">Explorer la Carte</Link>
                             </Button>
                         </div>

@@ -147,7 +147,7 @@ export function ReportCenter() {
                                         className={cn(
                                             "w-full flex items-center justify-between p-5 rounded-2xl transition-all duration-500 group/btn border border-transparent relative overflow-hidden",
                                             isSelected
-                                                ? "bg-primary text-white shadow-[0_10px_20px_rgba(249,115,22,0.3)] scale-[1.02]"
+                                                ? "bg-primary text-primary-foreground shadow-[0_10px_20px_rgba(249,115,22,0.3)] scale-[1.02]"
                                                 : "bg-card/50 text-muted-foreground hover:bg-card hover:border-border/50 hover:text-foreground"
                                         )}
                                     >

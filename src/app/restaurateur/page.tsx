@@ -135,7 +135,7 @@ export default function RestaurateurHomePage() {
                             <CardDescription className="text-slate-500 text-lg leading-relaxed mb-8">
                                 Prêt à lancer votre empire culinaire ? Enregistrez votre premier établissement pour commencer à gérer vos commandes.
                             </CardDescription>
-                             <Button className="w-full bg-primary hover:bg-primary/90 text-white font-bold py-6 rounded-none transition-all" asChild>
+                             <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-6 rounded-none transition-all" asChild>
                                <Link href="/dashboard/new-restaurant">
                                     <Sparkles className="mr-2 h-5 w-5" />
                                     Créer mon Restaurant
@@ -202,10 +202,10 @@ export default function RestaurateurHomePage() {
                     >
                         <div className="absolute top-0 left-0 w-1 h-full bg-orange-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                         <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-lg sm:rounded-xl bg-orange-500/10 flex items-center justify-center shrink-0 border border-orange-500/20 group-hover:scale-110 transition-transform">
-                            <ClipboardList className="h-4 w-4 sm:h-5 sm:w-5 text-orange-500" />
+                            <ClipboardList className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
                         </div>
                         <div className="min-w-0 flex-1">
-                            <h3 className="text-xs sm:text-sm font-headline font-black text-foreground truncate group-hover:text-orange-500 transition-colors">Commandes</h3>
+                            <h3 className="text-xs sm:text-sm font-headline font-black text-foreground truncate group-hover:text-primary transition-colors">Commandes</h3>
                             <p className="text-[8px] sm:text-[10px] font-body font-semibold text-muted-foreground truncate">{stats.ordersTodayCount} auj. &bull; {stats.pendingCount + stats.preparingCount} en cours</p>
                         </div>
                     </Link>
@@ -386,7 +386,7 @@ export default function RestaurateurHomePage() {
                                                             <Badge className={cn(
                                                                 "text-[8px] sm:text-[9px] font-black uppercase tracking-wider rounded-md px-1.5 sm:px-2 py-0.5 border",
                                                                 order.statut === 'Livrée' ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20" :
-                                                                order.statut === 'En Préparation' ? "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20" :
+                                                                order.statut === 'En Préparation' ? "bg-orange-500/10 text-primary dark:text-primary border-orange-500/20" :
                                                                 "bg-muted text-muted-foreground border-border"
                                                             )}>
                                                                 {order.statut}
@@ -398,7 +398,7 @@ export default function RestaurateurHomePage() {
                                                                     <Button 
                                                                         size="icon" 
                                                                         variant="outline" 
-                                                                        className="h-6 w-6 sm:h-7 sm:w-7 rounded-lg border-primary/20 text-primary hover:bg-primary hover:text-white transition-all"
+                                                                        className="h-6 w-6 sm:h-7 sm:w-7 rounded-lg border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground transition-all"
                                                                         onClick={() => handleStatusUpdate(order, 'En Préparation')}
                                                                         disabled={isUpdating === order.id}
                                                                         aria-label="Passer en préparation"
@@ -488,7 +488,7 @@ export default function RestaurateurHomePage() {
                                         <h4 className="text-[8px] sm:text-[9px] font-black uppercase tracking-wider text-muted-foreground">Best-Sellers</h4>
                                         <p className="text-sm sm:text-base font-black italic text-foreground">Top 3 Plats</p>
                                     </div>
-                                    <Sparkles className="h-4 w-4 text-orange-500" />
+                                    <Sparkles className="h-4 w-4 text-primary" />
                                 </div>
                                 <div className="space-y-2 sm:space-y-2.5">
                                     {topItems.map((item, idx) => (
@@ -496,7 +496,7 @@ export default function RestaurateurHomePage() {
                                             <div className="flex items-center gap-2">
                                                 <span className={cn(
                                                     "text-[8px] font-black w-4 h-4 rounded flex items-center justify-center border",
-                                                    idx === 0 ? "bg-orange-500/10 text-orange-500 border-orange-500/20" :
+                                                    idx === 0 ? "bg-orange-500/10 text-primary border-orange-500/20" :
                                                     idx === 1 ? "bg-muted text-foreground border-border" :
                                                     "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
                                                 )}>
@@ -549,7 +549,7 @@ export default function RestaurateurHomePage() {
                         </div>
 
                         <div className="mt-4 sm:mt-8 relative z-10">
-                            <Button asChild size="sm" className="w-full bg-white hover:bg-primary hover:text-white text-slate-900 font-bold uppercase tracking-wider text-[10px] h-10 sm:h-12 rounded-xl transition-all duration-300">
+                            <Button asChild size="sm" className="w-full bg-white hover:bg-primary hover:text-primary-foreground text-slate-900 font-bold uppercase tracking-wider text-[10px] h-10 sm:h-12 rounded-xl transition-all duration-300">
                                <Link href="/dashboard/new-menu-item">
                                     <Wand2 className="mr-1.5 h-3.5 w-3.5" />
                                     Créer un nouveau plat

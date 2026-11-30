@@ -151,7 +151,7 @@ export function AdminAlerts({ onInspectOrder }: { onInspectOrder?: (orderId: str
                                             variant="outline"
                                             size="sm"
                                             onClick={() => onInspectOrder(alert.orderId)}
-                                            className="h-9 px-5 gap-2 bg-card/50 dark:bg-white/5 border-border dark:border-white/10 hover:bg-primary hover:text-white hover:border-primary rounded-xl text-[10px] font-black italic uppercase tracking-widest transition-all"
+                                            className="h-9 px-5 gap-2 bg-card/50 dark:bg-white/5 border-border dark:border-white/10 hover:bg-primary hover:text-primary-foreground hover:border-primary rounded-xl text-[10px] font-black italic uppercase tracking-widest transition-all"
                                         >
                                             INTERVENIR <ArrowRight className="h-3 w-3" />
                                         </Button>

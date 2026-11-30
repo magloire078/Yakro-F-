@@ -119,7 +119,7 @@ export function SupervisionModule({ focusRequest }: { focusRequest?: OrderFocusR
                             onClick={() => setView('list')}
                             className={cn(
                                 "h-10 px-6 rounded-none font-headline font-bold uppercase tracking-wider text-[11px] transition-all",
-                                view === 'list' ? "bg-primary text-white" : "text-muted-foreground hover:text-foreground dark:hover:text-white"
+                                view === 'list' ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground dark:hover:text-primary-foreground"
                             )}
                         >
                             <LayoutList className="h-4 w-4 mr-2" />
@@ -131,7 +131,7 @@ export function SupervisionModule({ focusRequest }: { focusRequest?: OrderFocusR
                             onClick={() => setView('map')}
                             className={cn(
                                 "h-10 px-6 rounded-none font-headline font-bold uppercase tracking-wider text-[11px] transition-all",
-                                view === 'map' ? "bg-primary text-white" : "text-muted-foreground hover:text-foreground dark:hover:text-white"
+                                view === 'map' ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground dark:hover:text-primary-foreground"
                             )}
                         >
                             <MapIcon className="h-4 w-4 mr-2" />

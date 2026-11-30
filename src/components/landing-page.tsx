@@ -16,7 +16,7 @@ const featureCategories = [
   {
     title: "Gastronomie Locale",
     icon: Utensils,
-    color: "bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20",
+    color: "bg-orange-500/10 text-primary dark:text-primary border border-orange-500/20",
     features: ["Le meilleur de Yakro", "Produits frais & locaux", "Recettes traditionnelles", "Restaurants vérifiés"]
   },
   {
@@ -87,7 +87,7 @@ export function LandingPage() {
             </nav>
             <Button
               onClick={() => router.push('/login')}
-              className="bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/20 px-6 sm:px-8 rounded-xl sm:rounded-2xl h-10 sm:h-11 font-bold text-sm sm:text-base"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 px-6 sm:px-8 rounded-xl sm:rounded-2xl h-10 sm:h-11 font-bold text-sm sm:text-base"
             >
               Connexion
             </Button>
@@ -283,7 +283,7 @@ export function LandingPage() {
                 </p>
                 <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-2">
                   <div className="space-y-0.5 sm:space-y-1">
-                    <p className="text-2xl sm:text-4xl font-black text-orange-500">50+</p>
+                    <p className="text-2xl sm:text-4xl font-black text-primary">50+</p>
                     <p className="text-slate-400 font-bold uppercase tracking-wider text-[9px] sm:text-xs">Partenaires</p>
                   </div>
                   <div className="space-y-0.5 sm:space-y-1">
@@ -327,7 +327,7 @@ export function LandingPage() {
                     Rejoignez les milliers d&apos;utilisateurs qui font déjà confiance à Yakro Fê pour leurs repas quotidiens.
                 </p>
                 <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 pt-2">
-                    <Button size="lg" onClick={() => router.push('/login')} className="bg-primary hover:bg-primary/90 text-white px-6 sm:px-12 h-12 sm:h-16 text-sm sm:text-lg font-bold rounded-xl sm:rounded-2xl shadow-lg shadow-primary/30 group w-full sm:w-auto">
+                    <Button size="lg" onClick={() => router.push('/login')} className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 sm:px-12 h-12 sm:h-16 text-sm sm:text-lg font-bold rounded-xl sm:rounded-2xl shadow-lg shadow-primary/30 group w-full sm:w-auto">
                         Commander maintenant
                         <Zap className="ml-2 h-4 w-4 sm:h-5 sm:w-5 fill-white" />
                     </Button>
@@ -349,9 +349,9 @@ export function LandingPage() {
               La première plateforme de livraison intelligente dédiée à la capitale de la Côte d&apos;Ivoire.
             </p>
             <div className="flex gap-4">
-                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors cursor-pointer"><Shield size={18} /></div>
-                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors cursor-pointer"><MapPin size={18} /></div>
-                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors cursor-pointer"><Clock size={18} /></div>
+                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"><Shield size={18} /></div>
+                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"><MapPin size={18} /></div>
+                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"><Clock size={18} /></div>
             </div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-12 w-full md:w-auto">

@@ -169,7 +169,7 @@ export default function AssistantPage() {
                 className={cn(
                   'max-w-[85%] rounded-3xl px-4 py-3 text-sm leading-relaxed',
                   msg.role === 'user'
-                    ? 'bg-primary text-white rounded-br-lg'
+                    ? 'bg-primary text-primary-foreground rounded-br-lg'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white rounded-bl-lg'
                 )}
               >

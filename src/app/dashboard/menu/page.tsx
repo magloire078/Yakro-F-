@@ -171,7 +171,7 @@ export default function DashboardMenuPage() {
                             className={cn(
                                 "flex-none snap-start px-4 md:px-5 py-2 md:py-2.5 text-[10px] font-black uppercase tracking-widest transition-all duration-500 border",
                                 selectedCategory === category 
-                                    ? "bg-primary border-primary text-white shadow-xl shadow-primary/20" 
+                                    ? "bg-primary border-primary text-primary-foreground shadow-xl shadow-primary/20" 
                                     : "bg-muted/50 dark:bg-white/5 backdrop-blur-md border-border dark:border-white/5 text-slate-400 hover:border-primary/30 hover:text-primary"
                             )}
                         >
@@ -218,7 +218,7 @@ export default function DashboardMenuPage() {
                                             )}
 
                                             <div className="absolute bottom-2 left-2 sm:bottom-4 sm:left-4">
-                                                <div className="bg-primary px-2 sm:px-3.5 py-0.5 sm:py-1 text-[9px] sm:text-[11px] font-black italic uppercase text-white shadow-xl rounded-md sm:rounded-lg">
+                                                <div className="bg-primary px-2 sm:px-3.5 py-0.5 sm:py-1 text-[9px] sm:text-[11px] font-black italic uppercase text-primary-foreground shadow-xl rounded-md sm:rounded-lg">
                                                     {item.prix.toLocaleString('fr-FR')} <span className="text-[8px] sm:text-[9px] opacity-80 ml-0.5">FCFA</span>
                                                 </div>
                                             </div>
@@ -235,7 +235,7 @@ export default function DashboardMenuPage() {
                                             {/* Badges Options & Stocks */}
                                             <div className="flex flex-wrap gap-1 mb-2">
                                                 {item.accompagnementsDisponibles && item.accompagnementsDisponibles.length > 0 && (
-                                                    <span className="inline-flex items-center text-3xs font-bold text-orange-500 bg-orange-500/10 px-1.5 py-0.5 rounded-md border border-orange-500/20">
+                                                    <span className="inline-flex items-center text-3xs font-bold text-primary bg-orange-500/10 px-1.5 py-0.5 rounded-md border border-orange-500/20">
                                                         +{item.accompagnementsDisponibles.length} acc.
                                                     </span>
                                                 )}
@@ -254,7 +254,7 @@ export default function DashboardMenuPage() {
                                             <div className="mt-auto flex items-center gap-1.5 sm:gap-2 pt-2 border-t border-border/50">
                                                 <Button 
                                                     variant="outline" 
-                                                    className="flex-1 h-7 sm:h-9 px-1.5 sm:px-2 bg-card border-border hover:bg-primary hover:border-primary hover:text-white text-foreground rounded-lg sm:rounded-xl font-black uppercase tracking-widest text-[8px] sm:text-[10px] transition-all duration-300 shadow-sm"
+                                                    className="flex-1 h-7 sm:h-9 px-1.5 sm:px-2 bg-card border-border hover:bg-primary hover:border-primary hover:text-primary-foreground text-foreground rounded-lg sm:rounded-xl font-black uppercase tracking-widest text-[8px] sm:text-[10px] transition-all duration-300 shadow-sm"
                                                     onClick={() => setEditingItem(item)}
                                                 >
                                                     <Edit className="h-3 w-3 mr-1" />
@@ -293,7 +293,7 @@ export default function DashboardMenuPage() {
 
                 {/* Add Button */}
                 <div className="mt-8 flex justify-center">
-                    <Button asChild className="h-14 sm:h-16 px-6 sm:px-12 bg-primary hover:bg-primary/90 text-white rounded-2xl font-black italic tracking-tight text-base sm:text-lg shadow-xl shadow-primary/20 transition-all duration-500 hover:scale-105 group uppercase">
+                    <Button asChild className="h-14 sm:h-16 px-6 sm:px-12 bg-primary hover:bg-primary/90 text-primary-foreground rounded-2xl font-black italic tracking-tight text-base sm:text-lg shadow-xl shadow-primary/20 transition-all duration-500 hover:scale-105 group uppercase">
                         <Link href="/dashboard/new-menu-item" className="flex items-center gap-3">
                             <Plus className="h-6 w-6 text-white group-hover:rotate-90 transition-transform duration-500" />
                             Ajouter un Plat
@@ -304,7 +304,7 @@ export default function DashboardMenuPage() {
 
             {/* Floating Action Button for Mobile */}
             <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-50 md:hidden">
-                <Button asChild className="h-16 w-16 bg-primary hover:bg-primary/90 text-white rounded-full shadow-2xl shadow-primary/20 p-0 hover:scale-110 transition-all">
+                <Button asChild className="h-16 w-16 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full shadow-2xl shadow-primary/20 p-0 hover:scale-110 transition-all">
                     <Link href="/dashboard/new-menu-item" className="flex items-center justify-center">
                         <Plus className="h-8 w-8" />
                     </Link>

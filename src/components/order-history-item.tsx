@@ -165,14 +165,14 @@ export function OrderHistoryItem({ order }: OrderHistoryItemProps) {
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-orange-500 animate-ping inline-block" />
                   <div>
-                    <p className="text-xs font-black uppercase tracking-wider text-orange-500">Course en direct</p>
+                    <p className="text-xs font-black uppercase tracking-wider text-primary">Course en direct</p>
                     <p className="text-2xs text-muted-foreground">Suivez la préparation et le livreur sur la carte en temps réel.</p>
                   </div>
                 </div>
                 <Button
                   asChild
                   size="sm"
-                  className="rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs h-9 px-4 shadow-md shadow-orange-500/20 shrink-0"
+                  className="rounded-xl bg-primary hover:bg-orange-600 text-primary-foreground font-bold text-xs h-9 px-4 shadow-md shadow-orange-500/20 shrink-0"
                 >
                   <Link href={`/orders/track?id=${order.id}`}>
                     <Navigation className="w-3.5 h-3.5 mr-1.5" /> Suivre en direct
@@ -200,7 +200,7 @@ export function OrderHistoryItem({ order }: OrderHistoryItemProps) {
                 ) : null}
                 <Button
                   onClick={handleReorder}
-                  className="rounded-2xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest px-8 hover:scale-105 active:scale-95 transition-all shadow-xl shadow-primary/20"
+                  className="rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-black uppercase tracking-widest px-8 hover:scale-105 active:scale-95 transition-all shadow-xl shadow-primary/20"
                 >
                   Commander à nouveau
                 </Button>

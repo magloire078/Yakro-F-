@@ -119,7 +119,7 @@ export function Recommendations({ recommendationsData, hasError, isCarousel = tr
             </div>
 
             <Button 
-                className="w-full mt-2.5 xs:mt-3 sm:mt-4 rounded-xl sm:rounded-2xl bg-slate-900 dark:bg-orange-500 hover:bg-primary/90 dark:hover:bg-orange-400 text-white font-bold h-8 xs:h-9 sm:h-11 text-xs sm:text-sm gap-1.5 shadow-md active:scale-95 transition-all"
+                className="w-full mt-2.5 xs:mt-3 sm:mt-4 rounded-xl sm:rounded-2xl bg-slate-900 dark:bg-orange-500 hover:bg-primary/90 dark:hover:bg-orange-400 text-primary-foreground font-bold h-8 xs:h-9 sm:h-11 text-xs sm:text-sm gap-1.5 shadow-md active:scale-95 transition-all"
                 onClick={() => handleAddToCart(rec.item)}
             >
                 <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> Commander

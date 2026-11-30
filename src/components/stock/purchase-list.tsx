@@ -74,7 +74,7 @@ export function PurchaseList({ stocks, restaurants }: PurchaseListProps) {
                 </div>
                 <Button 
                     onClick={handleCopy}
-                    className="h-16 px-10 bg-primary hover:bg-primary/90 text-white rounded-2xl font-black italic tracking-tight text-lg shadow-2xl transition-all hover:scale-105 active:scale-95 group"
+                    className="h-16 px-10 bg-primary hover:bg-primary/90 text-primary-foreground rounded-2xl font-black italic tracking-tight text-lg shadow-2xl transition-all hover:scale-105 active:scale-95 group"
                 >
                     {copied ? (
                         <Check className="mr-3 h-5 w-5 text-white animate-in zoom-in" />
@@ -123,7 +123,7 @@ export function PurchaseList({ stocks, restaurants }: PurchaseListProps) {
                                         <div className="h-16 w-px bg-border hidden md:block" />
                                         <div className="text-right">
                                             <p className="text-[10px] uppercase font-black text-primary tracking-[0.2em] mb-2">Cible Recommandée</p>
-                                            <div className="inline-flex items-center h-10 px-6 bg-primary text-white rounded-xl text-sm font-black italic shadow-lg shadow-primary/20">
+                                            <div className="inline-flex items-center h-10 px-6 bg-primary text-primary-foreground rounded-xl text-sm font-black italic shadow-lg shadow-primary/20">
                                                 + {item.suggestedQty} {item.unite}
                                             </div>
                                         </div>

@@ -69,7 +69,7 @@ export function OrderItemsCard({ order, className }: OrderItemsCardProps) {
           onClick={() => setIsOpen(!isOpen)}
           className="flex items-center gap-3 text-left focus:outline-none flex-1 group"
         >
-          <div className="h-10 w-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0 text-orange-500 group-hover:scale-105 transition-transform">
+          <div className="h-10 w-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0 text-primary group-hover:scale-105 transition-transform">
             <ShoppingBag className="h-5 w-5" />
           </div>
           <div>
@@ -77,7 +77,7 @@ export function OrderItemsCard({ order, className }: OrderItemsCardProps) {
               <p className="font-bold text-sm sm:text-base text-foreground uppercase tracking-tight">
                 Détail de la commande
               </p>
-              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-orange-500/10 text-orange-500 border border-orange-500/20">
+              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-orange-500/10 text-primary border border-orange-500/20">
                 {totalItemsCount} {totalItemsCount > 1 ? 'articles' : 'article'}
               </span>
             </div>
@@ -91,7 +91,7 @@ export function OrderItemsCard({ order, className }: OrderItemsCardProps) {
             variant="ghost"
             size="icon"
             onClick={handleShare}
-            className="h-8 w-8 rounded-lg text-muted-foreground hover:text-orange-500 hover:bg-orange-500/10"
+            className="h-8 w-8 rounded-lg text-muted-foreground hover:text-primary hover:bg-orange-500/10"
             title="Partager le suivi"
             aria-label="Partager le suivi"
           >
@@ -139,7 +139,7 @@ export function OrderItemsCard({ order, className }: OrderItemsCardProps) {
                     </div>
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-mono text-xs font-black text-orange-500">
+                        <span className="font-mono text-xs font-black text-primary">
                           {item.quantite || 1}x
                         </span>
                         <p className="font-bold text-xs sm:text-sm text-foreground truncate">{item.nom}</p>
@@ -186,7 +186,7 @@ export function OrderItemsCard({ order, className }: OrderItemsCardProps) {
             )}
             <div className="pt-2 border-t border-border/40 flex justify-between items-center text-sm font-black text-foreground">
               <span className="uppercase tracking-wider">Total Réglé</span>
-              <span className="font-mono text-base text-orange-500 font-black">
+              <span className="font-mono text-base text-primary font-black">
                 {order.total.toLocaleString('fr-FR')} FCFA
               </span>
             </div>
@@ -200,7 +200,7 @@ export function OrderItemsCard({ order, className }: OrderItemsCardProps) {
               variant="ghost"
               size="sm"
               onClick={handleCopyOrderId}
-              className="h-6 px-2 text-2xs hover:text-orange-500 gap-1 rounded-md"
+              className="h-6 px-2 text-2xs hover:text-primary gap-1 rounded-md"
             >
               {hasCopied ? (
                 <>

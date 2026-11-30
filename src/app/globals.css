@@ -10,19 +10,19 @@
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 24 95% 53%; /* Orange Yakro (#F97316) */
+    --primary: 17 88% 40%; /* Orange Yakro AA : #C2410C, blanc ~5,2:1 */
     --primary-foreground: 0 0% 100%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222 47% 11%;
     --muted: 210 40% 96.1%;
     --muted-foreground: 215 16% 47%;
-    --accent: 24 95% 53%; /* Orange Yakro (#F97316) */
+    --accent: 17 88% 40%; /* Orange Yakro AA : #C2410C, blanc ~5,2:1 */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 24 95% 53%;
+    --ring: 17 88% 40%;
     --radius: 1.5rem;
     --chart-1: 24 95% 53%;
     --chart-2: 215 25% 27%;
@@ -38,14 +38,16 @@
     --card-foreground: 0 0% 98%;
     --popover: 240 10% 5.5%;
     --popover-foreground: 0 0% 98%;
-    --primary: 24 95% 53%; /* Orange Yakro (#F97316) */
-    --primary-foreground: 0 0% 100%;
+    --primary: 24 95% 53%; /* #F97316 : lisible sur fond sombre */
+    /* Texte des surfaces orange en mode sombre : encre foncée (blanc sur
+       orange-500 ne donne que ~2,8:1). */
+    --primary-foreground: 30 12% 8%;
     --secondary: 240 3.7% 15.9%;
     --secondary-foreground: 0 0% 98%;
     --muted: 240 3.7% 15.9%;
     --muted-foreground: 240 5% 64.9%;
     --accent: 24 95% 53%;
-    --accent-foreground: 0 0% 98%;
+    --accent-foreground: 30 12% 8%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 240 3.7% 15.9%;
@@ -256,7 +258,7 @@
   }
 
   .yk-chip-active {
-    @apply border-[#C2410C] bg-[#C2410C] text-white shadow-[0_10px_24px_-10px_rgba(194,65,12,0.9)] dark:border-[#C2410C] dark:bg-[#C2410C] dark:text-white;
+    @apply border-primary bg-primary text-primary-foreground shadow-[0_10px_24px_-10px_rgba(194,65,12,0.9)];
   }
 
   /* Micro-libellé éditorial (Sora, majuscules espacées). */
@@ -280,7 +282,7 @@
      ne donne qu'un contraste ~2,8:1, insuffisant pour du texte (WCAG AA).
      `#C2410C` porte le blanc à ~5,2:1 tout en restant la famille orange. */
   .yk-cta {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#C2410C] px-6 text-[15px] font-bold text-white shadow-[0_16px_34px_-14px_rgba(194,65,12,0.9)] transition-transform hover:bg-[#9A3412] active:scale-[0.98] dark:bg-[#C2410C] dark:hover:bg-[#9A3412];
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-bold text-primary-foreground shadow-[0_16px_34px_-14px_rgba(194,65,12,0.9)] transition-transform hover:brightness-95 active:scale-[0.98];
   }
 
   /* Barre d'action collée en bas d'écran, au-dessus du safe-area. */

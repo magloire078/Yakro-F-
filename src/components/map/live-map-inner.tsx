@@ -130,7 +130,7 @@ export default function LiveMapInner({ markers, routes = [], className, showLege
                 type="button"
                 onClick={() => setRecenterSignal((n) => n + 1)}
                 aria-label="Recentrer la carte"
-                className="absolute bottom-6 right-3 z-[400] flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card/90 text-foreground shadow-md backdrop-blur-md transition-colors hover:bg-primary hover:text-white"
+                className="absolute bottom-6 right-3 z-[400] flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card/90 text-foreground shadow-md backdrop-blur-md transition-colors hover:bg-primary hover:text-primary-foreground"
             >
                 <LocateFixed className="h-5 w-5" />
             </button>
