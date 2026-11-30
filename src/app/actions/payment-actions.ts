@@ -2,6 +2,7 @@
 
 import { getAdminAuth, getAdminDb } from '@/firebase/admin';
 import { getCinetPayConfig, initCinetPayPayment } from '@/lib/cinetpay';
+import { appendCinetPayWebhookSecret } from '@/lib/webhook-auth';
 import type { Order } from '@/lib/types';
 
 export type InitiateMobileMoneyPaymentResult =
@@ -84,7 +85,7 @@ export async function initiateMobileMoneyPaymentAction(
     transactionId,
     amount: order.paiement.montant,
     description: `Commande Yakro Fê — ${order.nomRestaurant}`,
-    notifyUrl: `${baseUrl}/api/webhooks/cinetpay`,
+    notifyUrl: appendCinetPayWebhookSecret(`${baseUrl}/api/webhooks/cinetpay`),
     returnUrl: `${baseUrl}/orders/track?id=${orderId}`,
     customer: {
       phoneNumber: order.telephoneClient,

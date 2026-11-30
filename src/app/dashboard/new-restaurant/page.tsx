@@ -48,11 +48,12 @@ export default function NewRestaurantPage() {
                 imageUrl = await uploadImage(imageFile, `restaurants/${restaurantId}`);
             }
 
-            const restaurantData: Restaurant = {
+            // `note` n'est jamais fournie par le client (elle se construit à
+            // partir des avis) et l'identifiant du document vient de la
+            // référence Firestore — les rules refusent ces deux champs.
+            const restaurantData: Omit<Restaurant, 'id' | 'note'> = {
                 ...data,
-                id: restaurantId,
                 proprietaireId: user.uid,
-                note: 4.0, // Note par défaut
                 enVedette: false,
                 image: imageUrl,
                 indiceImage: data.indiceImage || `${data.cuisine} restaurant`,

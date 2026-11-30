@@ -14,6 +14,10 @@ Ce document centralise les problèmes architecturaux, les bugs connus et les am�
 - [x] **Design mobile** : langage « Yakro Elite · Nuit & Braise » intégré (dock, en-tête, cartes, restaurant, panier, accueil, suivi live). Documentation : `docs/design/mobile/`.
 - [x] **Accessibilité** : zoom mobile réactivé (WCAG 1.4.4), contrastes AA (primaire `#C2410C`, texte encre sur orange en sombre), `prefers-reduced-motion`, héros marketing en WebP (2,3 Mo → 0,36 Mo).
 - [x] **Accueil = découverte** : `/` affiche directement les restaurants et plats (y compris pour les visiteurs non connectés, lecture publique Firestore) ; la présentation marketing reste sur `/intro`.
+- [x] **Webhooks CinetPay** : secret partagé (`CINETPAY_WEBHOOK_SECRET`) et allowlist IP optionnelle (`CINETPAY_WEBHOOK_IPS`) via `src/lib/webhook-auth.ts` ; idempotence rendue **transactionnelle** (commande et abonnement) pour éviter un double crédit en cas de notifications concurrentes.
+- [x] **Cron purge-logs** : secret lu dans `Authorization: Bearer` (ou `x-cron-secret`), comparaison `timingSafeEqual`, plus jamais en query string.
+- [x] **Règles Firestore** : création `/restaurants` limitée aux champs du formulaire (`note`/`suspendu` interdits) ; lecture de la liste `livreurs_public` réservée au SuperAdmin (la fiche d'un livreur reste lisible pour le suivi).
+- [x] **Capacitor/Android** : `allowMixedContent: false`, sauvegarde applicative désactivée (`allowBackup=false` + `dataExtractionRules`).
 
 ## 🔴 Critiques (Bloquants)
 

@@ -2,6 +2,7 @@
 
 import { getAdminAuth, getAdminDb } from '@/firebase/admin';
 import { getCinetPayConfig, initCinetPayPayment } from '@/lib/cinetpay';
+import { appendCinetPayWebhookSecret } from '@/lib/webhook-auth';
 import { PREMIUM_PRICE_FCFA } from '@/lib/premium';
 import type { PremiumSubscription, UserProfile } from '@/lib/types';
 
@@ -80,7 +81,7 @@ export async function initiatePremiumSubscriptionPaymentAction(
     transactionId,
     amount: PREMIUM_PRICE_FCFA,
     description: 'Abonnement Premium Yakro Fê — 30 jours',
-    notifyUrl: `${baseUrl}/api/webhooks/cinetpay/premium`,
+    notifyUrl: appendCinetPayWebhookSecret(`${baseUrl}/api/webhooks/cinetpay/premium`),
     returnUrl: `${baseUrl}/profile`,
     customer: {
       phoneNumber: userProfile?.telephone,

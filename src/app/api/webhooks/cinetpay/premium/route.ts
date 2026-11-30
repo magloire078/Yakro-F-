@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { Timestamp } from 'firebase-admin/firestore';
 import { getAdminDb } from '@/firebase/admin';
 import { getCinetPayConfig, checkCinetPayPaymentStatus } from '@/lib/cinetpay';
+import { verifyCinetPayWebhook } from '@/lib/webhook-auth';
 import { computeNewPremiumExpiry, PREMIUM_PRICE_FCFA } from '@/lib/premium';
 import type { PremiumSubscription, UserProfile } from '@/lib/types';
 
@@ -13,6 +14,11 @@ import type { PremiumSubscription, UserProfile } from '@/lib/types';
  * seul l'appel `/v2/payment/check` fait foi.
  */
 export async function POST(request: Request) {
+  const guard = verifyCinetPayWebhook(request);
+  if (!guard.ok) {
+    return NextResponse.json({ error: guard.error }, { status: guard.status ?? 401 });
+  }
+
   const cinetpayConfig = getCinetPayConfig();
   if (!cinetpayConfig) {
     console.error('cinetpay premium webhook: reçu alors que CINETPAY_API_KEY/SITE_ID ne sont pas configurés');
@@ -69,49 +75,65 @@ export async function POST(request: Request) {
     return NextResponse.json({ received: true, matched: false });
   }
 
-  const subscriptionSnap = await subscriptionRef.get();
-  if (!subscriptionSnap.exists) {
+  // Transaction : lecture du statut, calcul de la nouvelle échéance et mise à
+  // jour du profil sont atomiques. Deux notifications concurrentes ne peuvent
+  // donc pas prolonger l'abonnement deux fois.
+  const resolvedSubscriptionRef = subscriptionRef;
+  const { status, amount } = verification.data;
+
+  const outcome = await adminDb.runTransaction(async (transaction) => {
+    const subscriptionSnap = await transaction.get(resolvedSubscriptionRef);
+    if (!subscriptionSnap.exists) return { kind: 'missing' as const };
+    const subscription = subscriptionSnap.data() as PremiumSubscription;
+
+    // Idempotence : un statut déjà final n'est plus modifié.
+    if (subscription.paiement.statut === 'paye' || subscription.paiement.statut === 'echoue') {
+      return { kind: 'already' as const };
+    }
+
+    // Le montant confirmé par CinetPay doit correspondre au prix Premium
+    // officiel — jamais à ce que l'abonnement prétend, même si les rules et
+    // l'action de paiement le verrouillent déjà en amont.
+    if (status === 'ACCEPTED' && amount !== undefined && amount !== PREMIUM_PRICE_FCFA) {
+      return { kind: 'incoherent' as const };
+    }
+
+    if (status === 'ACCEPTED') {
+      const userRef = adminDb.collection('utilisateurs').doc(subscription.userId);
+      const userSnap = await transaction.get(userRef);
+      const userProfile = userSnap.data() as UserProfile | undefined;
+      const newExpiry = computeNewPremiumExpiry(userProfile?.premiumJusquau, new Date(), subscription.dureeJours);
+
+      transaction.update(resolvedSubscriptionRef, {
+        'paiement.statut': 'paye',
+        'paiement.dateConfirmation': new Date().toISOString(),
+      });
+      transaction.update(userRef, { premiumJusquau: Timestamp.fromDate(newExpiry) });
+      return { kind: 'updated' as const };
+    }
+    if (status === 'REFUSED' || status === 'EXPIRED') {
+      transaction.update(resolvedSubscriptionRef, {
+        'paiement.statut': 'echoue',
+        'paiement.dateConfirmation': new Date().toISOString(),
+      });
+      return { kind: 'updated' as const };
+    }
+    // PENDING / INITIATED / UNKNOWN : on ne touche à rien, on attend le
+    // prochain appel du webhook.
+    return { kind: 'pending' as const };
+  });
+
+  if (outcome.kind === 'missing') {
     console.error('cinetpay premium webhook: abonnement référencé introuvable', transactionId);
     return NextResponse.json({ received: true, matched: false });
   }
-  const subscription = subscriptionSnap.data() as PremiumSubscription;
-
-  // Idempotence : un statut déjà final n'est plus modifié.
-  if (subscription.paiement.statut === 'paye' || subscription.paiement.statut === 'echoue') {
-    return NextResponse.json({ received: true, alreadyProcessed: true });
-  }
-
-  const { status, amount } = verification.data;
-
-  // Le montant confirmé par CinetPay doit correspondre au prix Premium
-  // officiel — jamais à ce que l'abonnement prétend, même si les rules et
-  // l'action de paiement le verrouillent déjà en amont.
-  if (status === 'ACCEPTED' && amount !== undefined && amount !== PREMIUM_PRICE_FCFA) {
-    console.error('cinetpay premium webhook: montant confirmé différent du prix Premium', transactionId, { amount, attendu: PREMIUM_PRICE_FCFA });
+  if (outcome.kind === 'incoherent') {
+    console.error('cinetpay premium webhook: montant confirmé différent du prix Premium', transactionId);
     return NextResponse.json({ error: 'Montant incohérent' }, { status: 500 });
   }
-
-  if (status === 'ACCEPTED') {
-    const userRef = adminDb.collection('utilisateurs').doc(subscription.userId);
-    const userSnap = await userRef.get();
-    const userProfile = userSnap.data() as UserProfile | undefined;
-    const newExpiry = computeNewPremiumExpiry(userProfile?.premiumJusquau, new Date(), subscription.dureeJours);
-
-    const batch = adminDb.batch();
-    batch.update(subscriptionRef, {
-      'paiement.statut': 'paye',
-      'paiement.dateConfirmation': new Date().toISOString(),
-    });
-    batch.update(userRef, { premiumJusquau: Timestamp.fromDate(newExpiry) });
-    await batch.commit();
-  } else if (status === 'REFUSED' || status === 'EXPIRED') {
-    await subscriptionRef.update({
-      'paiement.statut': 'echoue',
-      'paiement.dateConfirmation': new Date().toISOString(),
-    });
+  if (outcome.kind === 'already') {
+    return NextResponse.json({ received: true, alreadyProcessed: true });
   }
-  // PENDING / INITIATED / UNKNOWN : on ne touche à rien, on attend le
-  // prochain appel du webhook.
 
   return NextResponse.json({ received: true, status });
 }

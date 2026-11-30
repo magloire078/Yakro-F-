@@ -12,7 +12,9 @@ const config: CapacitorConfig = {
     androidScheme: 'https'
   },
   android: {
-    allowMixedContent: true,
+    // Aucun contenu mixte : l'app charge https://yakrofe.com, autoriser du
+    // HTTP en clair ouvrirait la porte à une interception (MITM).
+    allowMixedContent: false,
     captureInput: true,
     webContentsDebuggingEnabled: false
   }

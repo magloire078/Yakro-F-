@@ -1261,3 +1261,146 @@ describe('firestore.rules — /stocks', () => {
     await assertSucceeds(updateDoc(doc(db, 'stocks', 's-mine'), { quantite: 20 }));
   });
 });
+
+describe('firestore.rules — /restaurants create', () => {
+  const NEW_RESTAURANT_ID = 'rest-new';
+  const SUPERADMIN_UID = 'super-create-1';
+
+  const validRestaurant = (proprietaireId: string, overrides: Record<string, unknown> = {}) => ({
+    proprietaireId,
+    nom: 'Chez Nouveau',
+    cuisine: 'Ivoirienne',
+    adresse: 'Yamoussoukro, Quartier 2000',
+    tempsDeLivraison: 30,
+    fraisDeLivraison: 500,
+    image: '',
+    indiceImage: 'nouveau restaurant',
+    enVedette: false,
+    ...overrides,
+  });
+
+  beforeEach(async () => {
+    await seed();
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const db = ctx.firestore();
+      await setDoc(doc(db, 'utilisateurs', SUPERADMIN_UID), {
+        role: 'client',
+        roleSysteme: 'SuperAdmin',
+      });
+    });
+  });
+
+  it('lets a restaurateur create a restaurant with the form fields only', async () => {
+    const db = env.authenticatedContext(RESTAURATEUR_UID).firestore();
+    await assertSucceeds(
+      setDoc(doc(db, 'restaurants', NEW_RESTAURANT_ID), validRestaurant(RESTAURATEUR_UID)),
+    );
+  });
+
+  it('forbids creating a restaurant with a note (fake self-rating)', async () => {
+    const db = env.authenticatedContext(RESTAURATEUR_UID).firestore();
+    await assertFails(
+      setDoc(
+        doc(db, 'restaurants', NEW_RESTAURANT_ID),
+        validRestaurant(RESTAURATEUR_UID, { note: 5 }),
+      ),
+    );
+  });
+
+  it('forbids creating a restaurant already suspended or boosted', async () => {
+    const db = env.authenticatedContext(RESTAURATEUR_UID).firestore();
+    await assertFails(
+      setDoc(
+        doc(db, 'restaurants', NEW_RESTAURANT_ID),
+        validRestaurant(RESTAURATEUR_UID, { suspendu: true }),
+      ),
+    );
+    await assertFails(
+      setDoc(
+        doc(db, 'restaurants', NEW_RESTAURANT_ID),
+        validRestaurant(RESTAURATEUR_UID, { enVedette: true }),
+      ),
+    );
+  });
+
+  it('forbids unknown fields at creation', async () => {
+    const db = env.authenticatedContext(RESTAURATEUR_UID).firestore();
+    await assertFails(
+      setDoc(
+        doc(db, 'restaurants', NEW_RESTAURANT_ID),
+        validRestaurant(RESTAURATEUR_UID, { hacked: true }),
+      ),
+    );
+  });
+
+  it('forbids creating a restaurant owned by someone else', async () => {
+    const db = env.authenticatedContext(OTHER_USER_UID).firestore();
+    await assertFails(
+      setDoc(doc(db, 'restaurants', NEW_RESTAURANT_ID), validRestaurant(OTHER_USER_UID)),
+    );
+  });
+
+  it('lets a SuperAdmin create a restaurant with any field (seed / admin)', async () => {
+    const db = env.authenticatedContext(SUPERADMIN_UID).firestore();
+    await assertSucceeds(
+      setDoc(
+        doc(db, 'restaurants', NEW_RESTAURANT_ID),
+        validRestaurant(RESTAURATEUR_UID, { note: 4.5 }),
+      ),
+    );
+  });
+});
+
+describe('firestore.rules — /livreurs_public', () => {
+  const LIVREUR_PUBLIC_ID = 'livreur-public-1';
+  const SUPERADMIN_UID = 'super-livreur-1';
+
+  beforeEach(async () => {
+    await seed();
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const db = ctx.firestore();
+      await setDoc(doc(db, 'livreurs_public', LIVREUR_PUBLIC_ID), {
+        nom: 'Samba K.',
+        telephone: '+225 05 55 55 55 55',
+        statutService: 'En service',
+        latitude: 6.82,
+        longitude: -5.27,
+      });
+      await setDoc(doc(db, 'utilisateurs', SUPERADMIN_UID), {
+        role: 'client',
+        roleSysteme: 'SuperAdmin',
+      });
+    });
+  });
+
+  it('lets an authenticated user read one livreur (order tracking)', async () => {
+    const db = env.authenticatedContext(OTHER_USER_UID).firestore();
+    await assertSucceeds(getDoc(doc(db, 'livreurs_public', LIVREUR_PUBLIC_ID)));
+  });
+
+  it('forbids an unauthenticated read', async () => {
+    const db = env.unauthenticatedContext().firestore();
+    await assertFails(getDoc(doc(db, 'livreurs_public', LIVREUR_PUBLIC_ID)));
+  });
+
+  it('forbids listing every livreur for a regular user', async () => {
+    const db = env.authenticatedContext(OTHER_USER_UID).firestore();
+    await assertFails(getDocs(collection(db, 'livreurs_public')));
+  });
+
+  it('lets a SuperAdmin list all livreurs (operations map)', async () => {
+    const db = env.authenticatedContext(SUPERADMIN_UID).firestore();
+    await assertSucceeds(getDocs(collection(db, 'livreurs_public')));
+  });
+
+  it('lets a livreur publish their own position', async () => {
+    const db = env.authenticatedContext(LIVREUR_UID).firestore();
+    await assertSucceeds(
+      setDoc(
+        doc(db, 'livreurs_public', LIVREUR_PUBLIC_ID),
+        { nom: 'Samba K.', statutService: 'En service', latitude: 6.83, longitude: -5.28 },
+        { merge: true },
+      ),
+    );
+  });
+});

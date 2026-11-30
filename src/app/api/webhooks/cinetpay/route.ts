@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getAdminDb } from '@/firebase/admin';
 import { getCinetPayConfig, checkCinetPayPaymentStatus } from '@/lib/cinetpay';
+import { verifyCinetPayWebhook } from '@/lib/webhook-auth';
 import type { Order } from '@/lib/types';
 
 /**
@@ -19,6 +20,11 @@ import type { Order } from '@/lib/types';
  * avec un champ `cpm_trans_id`. On tente aussi le JSON par prudence.
  */
 export async function POST(request: Request) {
+  const guard = verifyCinetPayWebhook(request);
+  if (!guard.ok) {
+    return NextResponse.json({ error: guard.error }, { status: guard.status ?? 401 });
+  }
+
   const cinetpayConfig = getCinetPayConfig();
   if (!cinetpayConfig) {
     console.error('cinetpay webhook: reçu alors que CINETPAY_API_KEY/SITE_ID ne sont pas configurés');
@@ -80,41 +86,59 @@ export async function POST(request: Request) {
     return NextResponse.json({ received: true, matched: false });
   }
 
-  const orderSnap = await orderRef.get();
-  if (!orderSnap.exists) {
+  // Transaction : la lecture du statut et la mise à jour forment une seule
+  // opération atomique. Deux notifications concurrentes pour la même
+  // transaction ne peuvent donc pas créditer deux fois.
+  const resolvedOrderRef = orderRef;
+  const { status, amount } = verification.data;
+
+  const outcome = await adminDb.runTransaction(async (transaction) => {
+    const orderSnap = await transaction.get(resolvedOrderRef);
+    if (!orderSnap.exists) return { kind: 'missing' as const };
+    const order = orderSnap.data() as Order;
+
+    // Idempotence : un statut déjà final n'est plus modifié.
+    if (order.paiement.statut === 'paye' || order.paiement.statut === 'echoue') {
+      return { kind: 'already' as const };
+    }
+
+    // Garde-fou supplémentaire : le montant confirmé par CinetPay doit
+    // correspondre à ce que la commande attend. Un écart signale une
+    // incohérence à investiguer plutôt qu'à créditer aveuglément.
+    if (status === 'ACCEPTED' && amount !== undefined && amount !== order.paiement.montant) {
+      return { kind: 'incoherent' as const };
+    }
+
+    if (status === 'ACCEPTED') {
+      transaction.update(resolvedOrderRef, {
+        'paiement.statut': 'paye',
+        'paiement.dateConfirmation': new Date().toISOString(),
+      });
+      return { kind: 'updated' as const };
+    }
+    if (status === 'REFUSED' || status === 'EXPIRED') {
+      transaction.update(resolvedOrderRef, {
+        'paiement.statut': 'echoue',
+        'paiement.dateConfirmation': new Date().toISOString(),
+      });
+      return { kind: 'updated' as const };
+    }
+    // PENDING / INITIATED / UNKNOWN : on ne touche à rien, on attend le
+    // prochain appel du webhook.
+    return { kind: 'pending' as const };
+  });
+
+  if (outcome.kind === 'missing') {
     console.error('cinetpay webhook: commande référencée introuvable', transactionId);
     return NextResponse.json({ received: true, matched: false });
   }
-  const order = orderSnap.data() as Order;
-
-  // Idempotence : un statut déjà final n'est plus modifié.
-  if (order.paiement.statut === 'paye' || order.paiement.statut === 'echoue') {
-    return NextResponse.json({ received: true, alreadyProcessed: true });
-  }
-
-  const { status, amount } = verification.data;
-
-  // Garde-fou supplémentaire : le montant confirmé par CinetPay doit
-  // correspondre à ce que la commande attend. Un écart signale une
-  // incohérence à investiguer plutôt qu'à créditer aveuglément.
-  if (status === 'ACCEPTED' && amount !== undefined && amount !== order.paiement.montant) {
-    console.error('cinetpay webhook: montant confirmé différent du montant attendu', transactionId, { amount, attendu: order.paiement.montant });
+  if (outcome.kind === 'incoherent') {
+    console.error('cinetpay webhook: montant confirmé différent du montant attendu', transactionId);
     return NextResponse.json({ error: 'Montant incohérent' }, { status: 500 });
   }
-
-  if (status === 'ACCEPTED') {
-    await orderRef.update({
-      'paiement.statut': 'paye',
-      'paiement.dateConfirmation': new Date().toISOString(),
-    });
-  } else if (status === 'REFUSED' || status === 'EXPIRED') {
-    await orderRef.update({
-      'paiement.statut': 'echoue',
-      'paiement.dateConfirmation': new Date().toISOString(),
-    });
+  if (outcome.kind === 'already') {
+    return NextResponse.json({ received: true, alreadyProcessed: true });
   }
-  // PENDING / INITIATED / UNKNOWN : on ne touche à rien, on attend le
-  // prochain appel du webhook.
 
   return NextResponse.json({ received: true, status });
 }

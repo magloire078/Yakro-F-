@@ -162,6 +162,22 @@ service cloud.firestore {
       ]);
     }
 
+    // Création d'un restaurant par un restaurateur : uniquement les champs du
+    // formulaire. `note` est EXCLU (sinon un restaurateur pouvait s'attribuer
+    // 5/5 dès la création, sans aucun avis) ainsi que `suspendu` et tout champ
+    // inconnu. `enVedette` doit valoir false à la création (le boost self-service
+    // s'active ensuite via `allow update`, voir ci-dessous).
+    function restaurantCreateFieldsOnly() {
+      return request.resource.data.keys().hasOnly([
+        'proprietaireId', 'nom', 'cuisine', 'adresse', 'tempsDeLivraison',
+        'fraisDeLivraison', 'image', 'indiceImage', 'latitude', 'longitude',
+        'enVedette',
+      ])
+        && !('note' in request.resource.data)
+        && !('suspendu' in request.resource.data)
+        && (!('enVedette' in request.resource.data) || request.resource.data.enVedette == false);
+    }
+
     match /restaurants/{restaurantId} {
       // Lecture publique, y compris sans authentification : la liste des
       // restaurants doit pouvoir se charger dès l'écran d'accueil (parcours
@@ -172,10 +188,14 @@ service cloud.firestore {
       // Firestore — la première tentative échouait alors en PERMISSION_DENIED,
       // une erreur non transitoire que le SDK ne retente jamais.
       allow read, list: if true;
-      allow create: if isAuth()
-        && isUser(request.resource.data.proprietaireId)
-        && userExists()
-        && (getRole() == 'restaurateur' || isSuperAdmin());
+      // SuperAdmin garde un accès total ; un restaurateur ne peut créer que
+      // son propre restaurant, avec les seuls champs du formulaire.
+      allow create: if isSuperAdmin()
+        || (isAuth()
+          && isUser(request.resource.data.proprietaireId)
+          && userExists()
+          && getRole() == 'restaurateur'
+          && restaurantCreateFieldsOnly());
       // Update : le propriétaire est restreint aux champs du formulaire
       // d'édition (`restaurantOwnerEditableFieldsOnly`) ; `note`, `suspendu`
       // et `proprietaireId` restent réservés au SuperAdmin et au SDK Admin.
@@ -348,11 +368,14 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // Profil public d'un livreur (nom + position) consultable par tout
-    // utilisateur authentifié pour le suivi de commande. Le livreur est
-    // seul autorisé à publier ses propres données.
+    // Profil public d'un livreur (nom + position). La fiche d'un livreur
+    // précis reste lisible par tout utilisateur authentifié (suivi d'une
+    // commande), mais la LISTE complète (nom, téléphone, GPS de tous les
+    // livreurs en service) est réservée au SuperAdmin : elle n'est utilisée
+    // que par la carte d'opérations de l'administration.
     match /livreurs_public/{livreurId} {
-      allow read: if isAuth();
+      allow get: if isAuth();
+      allow list: if isSuperAdmin();
       allow write: if isUser(livreurId);
     }
 

@@ -46,6 +46,20 @@ check-status) avant de mettre à jour une commande — elle ne fait jamais
 confiance au contenu du payload webhook, conformément aux recommandations
 de sécurité de CinetPay.
 
+### Protéger le webhook (recommandé)
+
+Deux variable optionnelles renforcent l'endpoint (défense en profondeur,
+la vérification par API restant la garantie principale) :
+
+| Variable | Rôle |
+|---|---|
+| `CINETPAY_WEBHOOK_SECRET` | jeton partagé ajouté automatiquement aux `notify_url` générées (`?secret=…`) et vérifié en temps constant. Enregistrer l'URL **avec** ce paramètre côté CinetPay. |
+| `CINETPAY_WEBHOOK_IPS` | liste d'IP sources autorisées, séparées par des virgules (en-tête `x-forwarded-for`). Laisser vide tant que CinetPay ne publie pas de plages stables. |
+
+Sans ces variables, le webhook reste ouvert mais inexploitable en fraude
+(statut et montant revérifiés côté serveur) ; il reste exposé au bruit et
+aux tentatives d'amplification.
+
 ## 4. Déployer et activer
 
 1. Déployer avec les nouvelles variables d'environnement.

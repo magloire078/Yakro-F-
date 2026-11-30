@@ -22,12 +22,17 @@ export async function seedDatabaseAction(userId: string) {
 
             const restaurantDocs = initialRestaurants.map((resto) => {
                 const docRef = doc(collection(db!, 'restaurants'));
-                const newResto: Omit<Restaurant, 'id'> = {
-                    ...resto,
+                // `note` est retirée : firestore.rules interdit de fixer une
+                // note à la création (elle doit se construire avec les avis).
+                const restoWithoutRating: Partial<Restaurant> = { ...resto };
+                delete restoWithoutRating.note;
+                const newResto = {
+                    ...restoWithoutRating,
                     proprietaireId: userId,
+                    enVedette: false,
                 };
                 batch.set(docRef, newResto);
-                return { id: docRef.id, ...newResto };
+                return { id: docRef.id };
             });
 
             const itemsPerRestaurant = Math.ceil(initialMenuItems.length / restaurantDocs.length);

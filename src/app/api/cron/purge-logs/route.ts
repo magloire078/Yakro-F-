@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { timingSafeEqual } from 'node:crypto';
 import { Timestamp, type QueryDocumentSnapshot } from 'firebase-admin/firestore';
 import { getAdminDb } from '@/firebase/admin';
 
@@ -7,21 +8,37 @@ export const dynamic = 'force-dynamic';
 /**
  * Cron route for automatic purge of audit logs older than 30 days.
  *
- * Now uses the Admin SDK (bypasses Firestore rules) since the new rules
- * restrict /audit_logs read/delete to SuperAdmin and there is no auth
- * context on a cron invocation. Endpoint protection is the
- * `CRON_SECRET` query-string token, which must be configured in App
- * Hosting / Vercel Cron headers.
+ * Uses the Admin SDK (bypasses Firestore rules) since /audit_logs is restricted
+ * to SuperAdmin and a cron invocation has no auth context.
+ *
+ * Protection : en-tête `Authorization: Bearer <CRON_SECRET>` (c'est ce
+ * qu'envoie Vercel Cron quand `CRON_SECRET` est configuré sur le projet) ou
+ * en-tête `x-cron-secret`. Comparaison en temps constant. Le secret n'est
+ * JAMAIS accepté en query string : il finirait dans les logs d'accès/proxy.
  */
-export async function GET(request: Request) {
-    const { searchParams } = new URL(request.url);
-    const secret = searchParams.get('secret');
+function readCronSecret(request: Request): string {
+    const authorization = request.headers.get('authorization') ?? '';
+    if (authorization.toLowerCase().startsWith('bearer ')) {
+        return authorization.slice(7).trim();
+    }
+    return request.headers.get('x-cron-secret')?.trim() ?? '';
+}
 
+function safeEqual(a: string, b: string): boolean {
+    const left = Buffer.from(a, 'utf8');
+    const right = Buffer.from(b, 'utf8');
+    if (left.length !== right.length) return false;
+    return timingSafeEqual(left, right);
+}
+
+export async function GET(request: Request) {
     const expectedSecret = process.env.CRON_SECRET;
     if (!expectedSecret) {
         return NextResponse.json({ error: 'CRON_SECRET non configuré' }, { status: 500 });
     }
-    if (secret !== expectedSecret) {
+
+    const providedSecret = readCronSecret(request);
+    if (!providedSecret || !safeEqual(providedSecret, expectedSecret)) {
         return NextResponse.json({ error: 'Non autorisé' }, { status: 401 });
     }
 
