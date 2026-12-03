@@ -9,6 +9,16 @@ import { useFirebase } from './firebase-provider';
 import { validateCoupon } from '@/lib/coupon-validation';
 import { createOrderAction } from '@/app/actions/create-order-action';
 import { initiateMobileMoneyPaymentAction } from '@/app/actions/payment-actions';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 
 interface PlaceOrderResult {
   success: boolean;
@@ -78,6 +88,11 @@ const getUserLocation = (): Promise<{ latitude: number; longitude: number } | nu
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [cartItems, setCartItems] = React.useState<CartItem[]>(getInitialCart);
   const [appliedCoupon, setAppliedCoupon] = React.useState<AppliedCoupon | null>(null);
+  // Plat en attente de confirmation quand le panier contient déjà un autre
+  // restaurant. On n'utilise JAMAIS `window.confirm()` ici : une boîte native
+  // bloque le thread principal tant qu'elle est ouverte (jusqu'à ~9 s dans les
+  // audits INP). Un AlertDialog contrôlé par React ne bloque rien.
+  const [conflictItem, setConflictItem] = React.useState<CartItem | null>(null);
   const { getRestaurant } = useData();
   const { user, userProfile } = useAuth();
   const { db } = useFirebase();
@@ -113,10 +128,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const addToCart = React.useCallback((item: Omit<CartItem, 'image'>) => {
     if (cartItems.length > 0 && cartItems[0].restaurantId !== item.restaurantId) {
-      if (confirm("Votre panier contient déjà des plats d'un autre restaurant. Voulez-vous le vider pour commander ici ?")) {
-        setCartItems([{ ...item, quantite: 1 }]);
-        setAppliedCoupon(null);
-      }
+      // Changement de restaurant : on ouvre la confirmation non bloquante.
+      setConflictItem({ ...item, quantite: 1 });
       return;
     }
 
@@ -315,6 +328,36 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   return (
     <CartContext.Provider value={value}>
       {children}
+      <AlertDialog
+        open={conflictItem !== null}
+        onOpenChange={(open) => {
+          if (!open) setConflictItem(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Changer de restaurant&nbsp;?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Votre panier contient déjà des plats d&apos;un autre restaurant.
+              {conflictItem ? ` Voulez-vous le vider pour ajouter « ${conflictItem.nom} » ?` : ''}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Annuler</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                if (conflictItem) {
+                  setCartItems([{ ...conflictItem, quantite: 1 }]);
+                  setAppliedCoupon(null);
+                }
+                setConflictItem(null);
+              }}
+            >
+              Vider et ajouter
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </CartContext.Provider>
   );
 };

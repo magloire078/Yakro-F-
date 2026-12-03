@@ -18,6 +18,9 @@ Ce document centralise les problèmes architecturaux, les bugs connus et les am�
 - [x] **Cron purge-logs** : secret lu dans `Authorization: Bearer` (ou `x-cron-secret`), comparaison `timingSafeEqual`, plus jamais en query string.
 - [x] **Règles Firestore** : création `/restaurants` limitée aux champs du formulaire (`note`/`suspendu` interdits) ; lecture de la liste `livreurs_public` réservée au SuperAdmin (la fiche d'un livreur reste lisible pour le suivi).
 - [x] **Capacitor/Android** : `allowMixedContent: false`, sauvegarde applicative désactivée (`allowBackup=false` + `dataExtractionRules`).
+- [x] **INP (Core Web Vitals)** :
+    - Onglet « Avis » de la fiche restaurant : contenu lourd (fil d'avis + Recharts) monté après la peinture, état des onglets isolé, contenus mémoïsés → interaction ~200 ms → **64 ms** (CPU ×4).
+    - Bouton « Commander » des recommandations : `window.confirm()` natif remplacé par un `AlertDialog` React non bloquant (le natif bloquait le thread jusqu'à **~9 s**) ; plus aucun dialogue natif bloquant dans le parcours.
 
 ## 🔴 Critiques (Bloquants)
 
