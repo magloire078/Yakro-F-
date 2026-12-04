@@ -65,9 +65,15 @@ export function AvailableDeliveries({
     
     const updateLocation = React.useCallback(async () => {
         if (!userId) return;
+        // Tant que le livreur est en service, l'écoute temps réel (carte
+        // opérationnelle, suivi client) lit exclusivement `livreurs_public` :
+        // on n'écrit plus ici dans `utilisateurs`, qui doublerait le coût en
+        // écritures Firestore pour une donnée que personne ne lit en direct
+        // (seule la fiche admin ponctuelle s'en sert, déjà rafraîchie à la
+        // prise/fin de service).
+        if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
         try {
             const { latitude, longitude } = await getCurrentLocation();
-            onUpdateUserProfile(userId, { latitude, longitude });
             if (db) {
                 publishLivreurPublic(db, userId, {
                     nom: livreurNom,
@@ -79,7 +85,7 @@ export function AvailableDeliveries({
             const message = error instanceof Error ? error.message : String(error);
             console.error("Loc error:", message);
         }
-    }, [userId, onUpdateUserProfile, db, livreurNom]);
+    }, [userId, db, livreurNom]);
 
 
     const handleStatusToggle = async (checked: boolean) => {
@@ -95,7 +101,10 @@ export function AvailableDeliveries({
                     publishLivreurPublic(db, userId, { nom: livreurNom, latitude, longitude })
                         .catch((err) => console.error("Public livreur sync failed:", err));
                 }
-                locationIntervalRef.current = setInterval(updateLocation, 10000);
+                // 20 s (au lieu de 10 s) : réduit de moitié les écritures
+                // Firestore de suivi GPS tout en restant fluide pour la
+                // carte opérationnelle et le suivi client.
+                locationIntervalRef.current = setInterval(updateLocation, 20000);
                 toast({ title: `Vous êtes en ligne !` });
                 setIsUpdatingStatus(false);
             } catch {
